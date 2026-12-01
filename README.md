@@ -12,6 +12,10 @@ Igra za vježbanje koju igraš cijelim tijelom. Kamera mobitela ili laptopa prat
 4. Nasloni uređaj uspravno u visini struka i odmakni se 2–3 m dok te kamera ne vidi od glave do pete.
 5. Stani mirno na trenutak i igra kreće sama.
 
+## Igrači
+
+Pri prvom otvaranju igra pita za ime. Gumb s imenom na početnom ekranu otvara popis igrača: tu se dodaje novi igrač, prebacuje između igrača ili briše igrač. Svaki igrač ima svoj avatar, otključane nivoe, zvjezdice i najbolje rezultate, a popis je poredan po zvjezdicama. Sve se zasad sprema samo na tom uređaju i u tom pregledniku. Prijava i zajednička ljestvica dolaze kasnije.
+
 Za veliki ekran: Smart View ili kabel USB-C na HDMI s mobitela, ili laptop spojen na TV.
 
 ## Kontrole
