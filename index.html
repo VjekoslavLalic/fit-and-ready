@@ -2173,7 +2173,7 @@ function frameBody(now){
   if(Pose.landmarker){const q=calibrate(now);calibT=q===1?calibT+dt:Math.max(0,calibT-dt*.5);
    const k=$('#status').dataset.k;if(!$('#status').classList.contains('bad')){const nk=!Pose.st.full?'st_step':calibT>0?'st_hold':'st_step';if(nk!==k)setStatus(nk)}
    $('#ringArc').setAttribute('stroke-dasharray',`${Math.min(1,calibT/1.2)*100.5} 101`);
-   if(calibT>=1.2){setBase();setStatus('st_ready');calibT=0;setupMini();setTimeout(()=>{if(G.state==='setup')beginCountdown()},600);G.state='calibrated'}}}
+   if(calibT>=1.2){setBase();setStatus('st_ready');calibT=0;setupMini();G.state='calibrated';setTimeout(()=>{if(G.state==='calibrated')beginCountdown()},600)}}}
  if(G.state==='count'){countT-=dt;const n=Math.ceil(countT);if(n>0&&$('#countNum').textContent!==String(n)){$('#countNum').textContent=n;sfx.beep()}
   if(countT<=0){$('#count').classList.remove('on');G.state=G.plan[G.pi]&&G.plan[G.pi].k==='rest'?'rest':'run';if(G.state==='run'){toast(t('t_go'));sfx.go();if(CAMP&&CAMP.cfg.newAnimal&&G.pt<1){const an=CAMP.cfg.newAnimal;setTimeout(()=>{if(G.state==='run')toast(t('newAnimal').replace('{a}',anName(an)).replace('{tip}',anTip(an)),3200)},1300)}}}
   G.target=G.state==='count'?3:G.target;if(G.state==='run'){const L=LV();G.target=L.speed*(1+.16*G.workIdx/Math.max(1,L.rounds-1))}}
