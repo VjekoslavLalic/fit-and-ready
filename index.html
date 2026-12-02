@@ -53,6 +53,31 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 .lvl .icons svg{width:30px;height:30px;background:rgba(255,248,230,.1);border-radius:8px;padding:3px}
 .lvl .best{font-size:13px;color:#b9cdb2}
 .homebar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.trainrow{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 12px}.trainrow .btn{min-height:46px}
+.avrow{display:flex;gap:10px;flex-wrap:wrap;flex:none}.avrow .avname{flex:1 1 180px;margin-bottom:10px}.avname.kg{flex:0 1 170px}.avname.kg input{width:70px;flex:none}
+.kcal{font-family:"Lilita One",sans-serif;font-size:24px;color:var(--gold2);margin:8px 0 0}
+.chk{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;font-weight:700;color:#cfe0c8}.chk input{width:20px;height:20px}
+.stationbox{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 58px);transform:translateX(-50%) translateY(-20px);opacity:0;pointer-events:none;transition:.25s;z-index:30;display:flex;gap:12px;align-items:center;background:var(--panel);border:2px solid rgba(255,214,106,.6);border-radius:20px;padding:10px 16px 10px 8px;box-shadow:0 12px 40px rgba(0,0,0,.35);max-width:94vw}
+.stationbox.on{opacity:1;transform:translateX(-50%)}
+@media (orientation:landscape) and (min-width:700px){.stationbox{left:calc(env(safe-area-inset-left) + 16px);top:50%;transform:translate(-20px,-50%);flex-direction:column;text-align:center;padding:12px 16px}.stationbox.on{transform:translate(0,-50%)}.stationbox canvas{width:110px;height:132px}}
+.stationbox canvas{width:96px;height:115px;flex:none}
+.stname{font-family:"Lilita One",sans-serif;font-size:22px;letter-spacing:.5px;color:#fff}
+.stcount b{font-family:"Lilita One",sans-serif;font-size:52px;color:var(--gold2);line-height:1}.stcount span{font-size:22px;font-weight:800;margin-left:6px;color:#cfe0c8}.stcount i{font-style:normal}
+.stbar{height:8px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden;margin:6px 0 4px;min-width:150px}.stbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7ddc6a,#ffd76a);transition:width .2s}
+.sthint{font-size:13px;font-weight:700;color:#cfe0c8;max-width:240px}
+.rtcard{max-width:760px;width:94vw}.rthead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.rthead h2{margin:0}
+.rtdots{display:flex;gap:6px}.rtdots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.2)}.rtdots i.on{background:var(--gold2)}.rtdots i.done{background:#7ddc6a}
+.rtmain{display:flex;gap:18px;align-items:center;margin:10px 0}.rtmain canvas{width:min(34vw,230px);height:auto;aspect-ratio:300/360;flex:none;background:radial-gradient(circle at 50% 60%,rgba(255,255,255,.12),rgba(255,255,255,0) 70%);border-radius:18px}
+.rtinfo{flex:1;text-align:left}.rtname{font-family:"Lilita One",sans-serif;font-size:30px;color:#fff}.rtcue{font-size:17px;margin:6px 0 10px;color:#e6f0df}.rttime{font-family:"Lilita One",sans-serif;font-size:56px;color:var(--gold2);line-height:1}
+@media (max-width:560px){.rtmain{flex-direction:column}.rtinfo{text-align:center}}
+.progcard{max-width:720px;width:94vw;text-align:left}.progcard h2{text-align:center}
+.pstreak{display:flex;align-items:center;gap:12px;justify-content:center;font-family:"Lilita One",sans-serif;font-size:26px;color:var(--gold2);margin-bottom:8px}.pstreak small{font-family:inherit;font-size:15px;color:#cfe0c8;font-weight:700}
+.pweek{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:150px;margin:12px 0 4px;padding:0 4px}
+.pweek div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;font-weight:800;color:#cfe0c8}
+.pweek b{display:block;width:100%;max-width:44px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#ffd76a,#ef9b2e);min-height:3px}.pweek div.today span{color:var(--gold2)}.pweek div.none b{background:rgba(255,255,255,.14)}
+.ptiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.ptiles div{background:rgba(255,248,230,.08);border-radius:14px;padding:10px;text-align:center}.ptiles b{display:block;font-family:"Lilita One",sans-serif;font-size:26px;color:#fff}.ptiles span{font-size:13px;font-weight:700;color:#cfe0c8}
+.pgoal{margin:8px 0}.pgoal .stbar{height:12px;border-radius:6px}.pgoal p{margin:0;font-weight:800;font-size:15px}
+.pnote{font-size:13px;color:#cfe0c8;margin-top:8px}
 .homebar .grow{flex:1}
 .plbtn{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;line-height:26px}
 .plcard{text-align:left;justify-items:stretch}.plcard h2{text-align:center}.plcard .note{color:#cfe0c8;font-size:15px;text-align:center}
@@ -313,6 +338,11 @@ body[data-world=winter] .overlay,body[data-world=winter] #setup{background:rgba(
     </div>
     <div class="worlds" id="worlds"></div>
     <div class="levels" id="levels"></div>
+    <div class="trainrow">
+      <button class="btn gold" id="dailyBtn"></button>
+      <button class="btn" id="progBtn"></button>
+      <button class="btn" id="warmBtn"></button>
+    </div>
     <div class="homebar">
       <div class="seg" role="group" aria-label="Control mode">
         <button data-mode="camera" aria-pressed="true" data-t="modeCam"></button>
@@ -407,6 +437,22 @@ body[data-world=winter] .overlay,body[data-world=winter] #setup{background:rgba(
     <button class="btn" id="plClose" data-t="close"></button>
   </div>
 </section>
+<section id="progScr" class="screen overlay">
+  <div class="card progcard"><h2 data-t="progTitle"></h2><div id="progBody"></div><div class="btnrow"><button class="btn" id="progCool" data-t="coolBtn"></button><button class="btn gold" id="progClose" data-t="close"></button></div></div>
+</section>
+<section id="routine" class="screen overlay">
+  <div class="card rtcard">
+    <div class="rthead"><h2 id="rtTitle"></h2><div class="rtdots" id="rtDots"></div></div>
+    <div class="rtmain"><canvas id="rtDemo" width="300" height="360"></canvas>
+      <div class="rtinfo"><div class="rtname" id="rtName"></div><p class="rtcue" id="rtCue"></p><div class="rttime" id="rtTime"></div><div class="stbar"><i id="rtBar"></i></div></div></div>
+    <div class="btnrow"><button class="btn" id="rtSkip" data-t="rtSkip"></button><button class="btn" id="rtEnd" data-t="rtEnd"></button></div>
+  </div>
+</section>
+<section id="warmAsk" class="screen overlay">
+  <div class="card"><h2 data-t="warmQ"></h2><p data-t="warmWhy"></p>
+    <div class="btnrow"><button class="btn gold" id="warmYes" data-t="warmYes"></button><button class="btn" id="warmNo" data-t="warmNo"></button></div>
+    <label class="chk"><input type="checkbox" id="warmNever"> <span data-t="warmNever"></span></label></div>
+</section>
 <section id="pause" class="screen overlay">
   <div class="card">
     <h2 id="pauseTitle"></h2>
@@ -429,7 +475,7 @@ body[data-world=winter] .overlay,body[data-world=winter] #setup{background:rgba(
     </div>
     <div class="avpanel">
       <div class="avhead"><button class="btn" id="avBack" aria-label="Back">←</button><h2 data-t="avTitle"></h2><button class="btn" id="avRandom" data-t="avRandom"></button></div>
-      <label class="avname"><span data-t="l_name"></span><input id="avName" maxlength="16" autocomplete="off" enterkeyhint="done"></label>
+      <div class="avrow"><label class="avname"><span data-t="l_name"></span><input id="avName" maxlength="16" autocomplete="off" enterkeyhint="done"></label><label class="avname kg"><span data-t="l_kg"></span><input id="avKg" type="number" inputmode="numeric" min="20" max="250" step="1"><span>kg</span></label></div>
       <div class="avtabs" id="avTabs"></div>
       <div class="avctl" id="avCtl"></div>
       <div class="avfoot"><button class="btn" id="avReset" data-t="avReset"></button><button class="btn gold" id="avSave" data-t="avSave"></button></div>
@@ -455,24 +501,26 @@ body[data-world=winter] .overlay,body[data-world=winter] #setup{background:rgba(
     <div class="resstars" id="resStars"></div>
     <p id="resMsg"></p>
     <div class="stats" id="stats"></div>
-    <p class="note" id="kcalNote"></p>
+    <p class="kcal" id="kcalNote"></p><p class="note" id="kcalSub"></p>
     <div class="autobox" id="autoBox"><div class="autoring" id="autoRing"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="bg"/><circle id="autoArc" cx="40" cy="40" r="34" class="fg" stroke-dasharray="213.6 213.6"/></svg><b id="autoNum">30</b></div><div class="autotext"><div class="autot" id="autoMsg"></div><div class="autonext" id="autoNext"></div><div class="note" id="autoTip"></div><button class="btn" id="autoBtn"></button></div></div>
     <div class="btnrow">
       <button class="btn gold" id="againBtn" data-t="again"></button>
       <button class="btn" id="nextBtn" data-t="next"></button>
       <button class="btn" id="homeBtn" data-t="home"></button>
+      <button class="btn" id="coolBtn" data-t="coolBtn"></button>
     </div>
     <p class="note" id="handsfree"></p>
   </div>
 </section>
 
+<div id="station" class="stationbox" aria-live="polite"><canvas id="stDemo" width="150" height="180"></canvas><div class="stinfo"><div class="stname" id="stName"></div><div class="stcount"><b id="stNum">0</b><span>/ <i id="stTot">0</i></span></div><div class="stbar"><i id="stBar"></i></div><div class="sthint" id="stHint"></div></div></div>
 <video id="cam" playsinline muted autoplay style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none"></video>
 
 <script type="module">
 {
 /* ---------- strings ---------- */
 const STR={
-en:{gfx_tv:'TV (Smart View)',gfx_tvTip:'TV mode: lighter graphics at 30 fps so the phone can keep up with screen mirroring.',gfx:'Graphics',gfx_auto:'Auto',gfx_high:'High',gfx_medium:'Medium',gfx_low:'Low',l_name:'Name',namePh:'Type your name',player:'Player',plTitle:'Players',plNote:'Each player has their own avatar, levels and best scores on this device.',plAddL:'New player',plAddFirst:'What is your name?',plAddBtn:'Add',plSaveBtn:'Save',plPlay:'Play',plActive:'Playing',plDel:'Delete',plSure:'Sure?',close:'Close',plStats:'{a} levels · {s} ★ · best {b}',plWelcome:'Hi {n}!',passedN:'Well done, {n}!',st_denied:'Camera access is blocked',st_dismissed:'The camera was not allowed',retryCam:'Ask for the camera again',reloadPage:'Reload page',chTitleBlocked:'Your browser has blocked the camera for this game',chBlockedWhy:'A website cannot ask again after you tap Block. Turn it back on in 4 quick steps:',chTitleDismissed:'Tap the button below and choose Allow',chA1:'Tap the <b>icon left of the web address</b> (like in the picture).',chA2:'Tap <b>Permissions</b> (or Site settings).',chA3:'Set <b>Camera</b> to <b>Allow</b>.',chA4:'Tap <b>Reload page</b> below.',chI1:'Tap <b>aA</b> on the left of the address bar.',chI2:'Tap <b>Website Settings</b>.',chI3:'Set <b>Camera</b> to <b>Allow</b>.',chI4:'Tap <b>Reload page</b> below.',chD1:'Click the <b>icon left of the web address</b>.',chD2:'Switch <b>Camera</b> on.',chD3:'Click <b>Reload page</b> below.',camWord:'Camera',ch1:'Tap the icon to the left of the web address (lock or sliders).',ch2:'Open Permissions and set Camera to Allow.',ch3:'Come back here and tap Try again. If nothing changes, reload the page.',chIos:'iPhone: tap "aA" in the address bar, then Website Settings, then Camera: Allow.',l_sex:'Body',sx_f:'Female',sx_m:'Male',l_biceps:'Biceps',l_triceps:'Triceps',fsEnter:'Full screen',fsExit:'Exit full screen',avBtn:'Avatar',avTitle:'Your avatar',avRandom:'Random',avReset:'Reset',avSave:'Save',av_front:'Front',av_back:'Back',a_idle:'Stand',a_run:'Run',a_jump:'Jump',a_squat:'Squat',tb_body:'Body',tb_face:'Face',tb_hair:'Hair',tb_clothes:'Clothes',tb_extras:'Shoes & extras',l_skin:'Skin tone',l_preset:'Quick body type',p_slim:'Slim',p_ath:'Athletic',p_mus:'Muscular',p_curvy:'Curvy',l_height:'Height',l_shoulders:'Shoulders',l_chest:'Chest / bust',l_arms:'Arms',l_waist:'Waist',l_hips:'Hips',l_glutes:'Glutes',l_thighs:'Thighs',l_calves:'Calves',l_muscle:'Muscle definition',l_face:'Face shape',f_oval:'Oval',f_round:'Round',f_square:'Square',f_long:'Long',l_eye:'Eye colour',l_brow:'Eyebrows',br_0:'Thin',br_1:'Medium',br_2:'Thick',l_nose:'Nose size',l_lip:'Lips',l_beard:'Facial hair',bd_none:'None',bd_stubble:'Stubble',bd_mous:'Moustache',bd_beard:'Beard',bd_full:'Full beard',l_freckles:'Freckles',l_hair:'Hairstyle',h_buzz:'Buzz cut',h_short:'Short',h_side:'Side part',h_curly:'Curly',h_afro:'Afro',h_long:'Long',h_pony:'Ponytail',h_bun:'Bun',h_braids:'Braids',l_hairC:'Hair colour',l_top:'Top',t_tank:'Tank top',t_tee:'T-shirt',t_long:'Long sleeve',t_bra:'Sports bra',t_hoodie:'Hoodie',l_topC:'Top colour',l_topP:'Pattern',pt_solid:'Plain',pt_stripe:'Stripe',pt_two:'Two-tone',l_bottom:'Bottoms',b_shorts:'Shorts',b_run:'Running shorts',b_leg:'Leggings',b_jog:'Joggers',b_skirt:'Sports skirt',l_botC:'Bottoms colour',l_socks:'Socks',s_none:'None',s_ankle:'Ankle',s_crew:'Crew',l_sockC:'Sock colour',l_shoe:'Shoe colour',l_sole:'Sole colour',l_head:'Headwear',hw_none:'None',hw_band:'Headband',hw_cap:'Cap',hw_capb:'Cap backwards',hw_beanie:'Beanie',l_headC:'Headwear & accessory colour',l_back:'On your back',bk_none:'Nothing',bk_pack:'Backpack',bk_bib:'Race number',l_wrist:'Wristbands',l_glasses:'Sunglasses',on:'On',off:'Off',avSaved:'Avatar saved!',w_gym:'Fitness Park',tg_gym:'Your body is the controller. Sprint the track, clear hurdles, duck under bars and grab fresh fruit on the way to the podium.',t_platforms:'Platforms! Jump across the gaps',t_narrow:'Narrow path! Stay on the planks',t_cave:'Into the tunnel!',tipsH:['Have a sip of water.','Shake out your arms and legs.','Breathe in through your nose, out through your mouth.','Roll your shoulders back a few times.','Stretch your calves for a moment.','Great work. Keep your knees soft when you land.'],t_finish:'Finish!',t_temple:'You reached the temple!',finishWord:'FINISH',autoOn:'Auto next: on',autoOff:'Auto next: off',autoMsg:'Next level in',autoTip:'Have a sip of water and catch your breath.',devNote:'Developer mode: all levels unlocked',animalsL:'Animals',an_snake:'Snake',an_monkey:'Monkey',an_croc:'Crocodile',an_birds:'Parrots',an_tiger:'Tiger',an_elephant:'Elephant',an_rhino:'Rhino',tip_snake:'step around it',tip_monkey:'squat under the branch',tip_duck:'squat under it',tip_croc:'jump over it',tip_birds:'squat under them',tip_tiger:'step around it',tip_elephant:'it blocks two lanes',tip_rhino:'it charges, get out of its lane',newAnimal:'New: {a}! {tip}',lv_names:['Sunny Trail','River Crossing','Bamboo Grove','Misty Ruins','Waterfall Cliffs','Flower Valley','Ancient Stairs','Swamp Path','Canopy Bridges','Golden Temple','Firefly Forest','Monkey Ridge','Mushroom Hollow','Volcano Edge','Sun Temple Summit'],adventure:'Adventure',level:'Level',mapBtn:'Map',cont:'Continue',play:'Play',retry:'Try again',nextLvl:'Next level',passed:'Level complete!',mapProg:'{a} of 45 levels · {s} ★',tierLock:'Finish all 15 {p} levels to unlock',unlocked:'{t} unlocked!',lockedLvl:'Finish the level before to unlock this one',allDone:'You finished all 45 levels!',dur:'Time',t_day:'day',t_sunset:'sunset',t_night:'night',hfNext:'Hands-free: raise both arms for 2 seconds to start the next level.',hfRetry:'Hands-free: raise both arms for 2 seconds to try again.',campNow:'Level {n}: {name} ({tier})',w_candy:'Dream Castle',w_dino:'Dino Valley',tg_candy:'Your body is the controller. Run to a pink dream castle, hop over candy rolls, duck under flower arches and collect sparkly gems.',tg_dino:'Your body is the controller. Race through a land of dinosaurs and volcanoes, leap giant bones and squat through dino skeletons.',w_jungle:'Jungle Temple',w_winter:'Frozen Peak',w_city:'Neon City',w_space:'Space Escape',tg_city:'Your body is the controller. Sprint across night rooftops, slide under lasers and leap over barriers.',tg_space:'Your body is the controller. Escape along a floating space track, dodge asteroids and squat through station tunnels.',tg_jungle:'Your body is the controller. Step left and right, jump and squat your way through an ancient jungle temple.',tg_winter:'Your body is the controller. Dodge ice blocks, jump snowy logs and squat through ice caves on a frozen mountain.',
+en:{dailyBtn:'⭐ Daily challenge',dailyDone:'⭐ Daily ✓',progBtn:'📈 Progress',warmBtn:'🧘 Warm-up',coolBtn:'🧘 Stretch',progTitle:'Your progress',streak:'{n} {d} in a row',streak0:'Start your streak today!',streakSub:'days in a row with a workout',wkKcal:'kcal this week',wkMin:'active minutes',wkMoves:'moves this week',goal:'Weekly goal (WHO): {m} / 150 active minutes',goalDone:'Weekly goal reached! 🎉',allTime:'All time: {k} kcal · {m} min · {s} workouts',kcalHow:'Calories are an estimate: every second the game rates your effort from what the camera sees (jumps, squats, steps, body movement) using MET values from the 2024 Compendium of Physical Activities, times your weight.',kgSet:'Weight: {kg} kg.',kgDefault:'Weight not set, using 70 kg. Add yours in Avatar for a better estimate.',days:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],kcalLine:'🔥 ≈ {k} kcal · {m} active',kcalSub70:'Estimate for 70 kg. Add your weight in Avatar for a better estimate.',kcalSubKg:'Estimate for {kg} kg (MET method).',l_kg:'Weight',dailyName:'Daily challenge',dailyWin:'Daily challenge done!',dailyStreak:'🔥 {n} {d} in a row!',dailyAgain:'Already done today, a new one comes tomorrow. Play again?',warmQ:'Warm up first?',warmWhy:'2 minutes of easy moves gets your muscles and joints ready, so you jump better and avoid strains.',warmYes:'Warm up (2 min)',warmNo:'Skip',warmNever:'Don\'t ask again',warmTitle:'Warm-up',coolTitle:'Stretch & cool down',rtSkip:'Next exercise',rtEnd:'Finish',rtDone:'Nice work! 💪',ex_march:'March in place',ex_armc:'Arm circles',ex_side:'Side steps',ex_knee:'High knees',ex_squat:'Squats',ex_jack:'Jumping jacks',ex_reach:'Reach up',ex_bendL:'Side stretch left',ex_bendR:'Side stretch right',ex_shoulder:'Shoulder rolls',ex_breathe:'Deep breaths',cue_march:'Lift your knees gently and swing your arms.',cue_armc:'Big slow circles with straight arms.',cue_side:'Step left and right, stay light on your feet.',cue_knee:'Bring each knee up to hip height.',cue_squat:'Feet shoulder-width, sit back, chest up.',cue_jack:'Jump feet apart and arms up, then back together.',cue_reach:'Stretch both arms up as high as you can. Breathe.',cue_bendL:'Arms up, lean gently to the left.',cue_bendR:'Arms up, lean gently to the right.',cue_shoulder:'Roll your shoulders back slowly.',cue_breathe:'In through the nose for 4, out for 6.',stCam:'The camera counts your reps',stTouch:'Tap the screen (or Space) for each rep',stDone:'Station cleared! +30',stTime:'Time\'s up, keep going!',s_knee:'High knees',s_jack:'Jumping jacks',gfx_tv:'TV (Smart View)',gfx_tvTip:'TV mode: lighter graphics at 30 fps so the phone can keep up with screen mirroring.',gfx:'Graphics',gfx_auto:'Auto',gfx_high:'High',gfx_medium:'Medium',gfx_low:'Low',l_name:'Name',namePh:'Type your name',player:'Player',plTitle:'Players',plNote:'Each player has their own avatar, levels and best scores on this device.',plAddL:'New player',plAddFirst:'What is your name?',plAddBtn:'Add',plSaveBtn:'Save',plPlay:'Play',plActive:'Playing',plDel:'Delete',plSure:'Sure?',close:'Close',plStats:'{a} levels · {s} ★ · best {b}',plWelcome:'Hi {n}!',passedN:'Well done, {n}!',st_denied:'Camera access is blocked',st_dismissed:'The camera was not allowed',retryCam:'Ask for the camera again',reloadPage:'Reload page',chTitleBlocked:'Your browser has blocked the camera for this game',chBlockedWhy:'A website cannot ask again after you tap Block. Turn it back on in 4 quick steps:',chTitleDismissed:'Tap the button below and choose Allow',chA1:'Tap the <b>icon left of the web address</b> (like in the picture).',chA2:'Tap <b>Permissions</b> (or Site settings).',chA3:'Set <b>Camera</b> to <b>Allow</b>.',chA4:'Tap <b>Reload page</b> below.',chI1:'Tap <b>aA</b> on the left of the address bar.',chI2:'Tap <b>Website Settings</b>.',chI3:'Set <b>Camera</b> to <b>Allow</b>.',chI4:'Tap <b>Reload page</b> below.',chD1:'Click the <b>icon left of the web address</b>.',chD2:'Switch <b>Camera</b> on.',chD3:'Click <b>Reload page</b> below.',camWord:'Camera',ch1:'Tap the icon to the left of the web address (lock or sliders).',ch2:'Open Permissions and set Camera to Allow.',ch3:'Come back here and tap Try again. If nothing changes, reload the page.',chIos:'iPhone: tap "aA" in the address bar, then Website Settings, then Camera: Allow.',l_sex:'Body',sx_f:'Female',sx_m:'Male',l_biceps:'Biceps',l_triceps:'Triceps',fsEnter:'Full screen',fsExit:'Exit full screen',avBtn:'Avatar',avTitle:'Your avatar',avRandom:'Random',avReset:'Reset',avSave:'Save',av_front:'Front',av_back:'Back',a_idle:'Stand',a_run:'Run',a_jump:'Jump',a_squat:'Squat',tb_body:'Body',tb_face:'Face',tb_hair:'Hair',tb_clothes:'Clothes',tb_extras:'Shoes & extras',l_skin:'Skin tone',l_preset:'Quick body type',p_slim:'Slim',p_ath:'Athletic',p_mus:'Muscular',p_curvy:'Curvy',l_height:'Height',l_shoulders:'Shoulders',l_chest:'Chest / bust',l_arms:'Arms',l_waist:'Waist',l_hips:'Hips',l_glutes:'Glutes',l_thighs:'Thighs',l_calves:'Calves',l_muscle:'Muscle definition',l_face:'Face shape',f_oval:'Oval',f_round:'Round',f_square:'Square',f_long:'Long',l_eye:'Eye colour',l_brow:'Eyebrows',br_0:'Thin',br_1:'Medium',br_2:'Thick',l_nose:'Nose size',l_lip:'Lips',l_beard:'Facial hair',bd_none:'None',bd_stubble:'Stubble',bd_mous:'Moustache',bd_beard:'Beard',bd_full:'Full beard',l_freckles:'Freckles',l_hair:'Hairstyle',h_buzz:'Buzz cut',h_short:'Short',h_side:'Side part',h_curly:'Curly',h_afro:'Afro',h_long:'Long',h_pony:'Ponytail',h_bun:'Bun',h_braids:'Braids',l_hairC:'Hair colour',l_top:'Top',t_tank:'Tank top',t_tee:'T-shirt',t_long:'Long sleeve',t_bra:'Sports bra',t_hoodie:'Hoodie',l_topC:'Top colour',l_topP:'Pattern',pt_solid:'Plain',pt_stripe:'Stripe',pt_two:'Two-tone',l_bottom:'Bottoms',b_shorts:'Shorts',b_run:'Running shorts',b_leg:'Leggings',b_jog:'Joggers',b_skirt:'Sports skirt',l_botC:'Bottoms colour',l_socks:'Socks',s_none:'None',s_ankle:'Ankle',s_crew:'Crew',l_sockC:'Sock colour',l_shoe:'Shoe colour',l_sole:'Sole colour',l_head:'Headwear',hw_none:'None',hw_band:'Headband',hw_cap:'Cap',hw_capb:'Cap backwards',hw_beanie:'Beanie',l_headC:'Headwear & accessory colour',l_back:'On your back',bk_none:'Nothing',bk_pack:'Backpack',bk_bib:'Race number',l_wrist:'Wristbands',l_glasses:'Sunglasses',on:'On',off:'Off',avSaved:'Avatar saved!',w_gym:'Fitness Park',tg_gym:'Your body is the controller. Sprint the track, clear hurdles, duck under bars and grab fresh fruit on the way to the podium.',t_platforms:'Platforms! Jump across the gaps',t_narrow:'Narrow path! Stay on the planks',t_cave:'Into the tunnel!',tipsH:['Have a sip of water.','Shake out your arms and legs.','Breathe in through your nose, out through your mouth.','Roll your shoulders back a few times.','Stretch your calves for a moment.','Great work. Keep your knees soft when you land.'],t_finish:'Finish!',t_temple:'You reached the temple!',finishWord:'FINISH',autoOn:'Auto next: on',autoOff:'Auto next: off',autoMsg:'Next level in',autoTip:'Have a sip of water and catch your breath.',devNote:'Developer mode: all levels unlocked',animalsL:'Animals',an_snake:'Snake',an_monkey:'Monkey',an_croc:'Crocodile',an_birds:'Parrots',an_tiger:'Tiger',an_elephant:'Elephant',an_rhino:'Rhino',tip_snake:'step around it',tip_monkey:'squat under the branch',tip_duck:'squat under it',tip_croc:'jump over it',tip_birds:'squat under them',tip_tiger:'step around it',tip_elephant:'it blocks two lanes',tip_rhino:'it charges, get out of its lane',newAnimal:'New: {a}! {tip}',lv_names:['Sunny Trail','River Crossing','Bamboo Grove','Misty Ruins','Waterfall Cliffs','Flower Valley','Ancient Stairs','Swamp Path','Canopy Bridges','Golden Temple','Firefly Forest','Monkey Ridge','Mushroom Hollow','Volcano Edge','Sun Temple Summit'],adventure:'Adventure',level:'Level',mapBtn:'Map',cont:'Continue',play:'Play',retry:'Try again',nextLvl:'Next level',passed:'Level complete!',mapProg:'{a} of 45 levels · {s} ★',tierLock:'Finish all 15 {p} levels to unlock',unlocked:'{t} unlocked!',lockedLvl:'Finish the level before to unlock this one',allDone:'You finished all 45 levels!',dur:'Time',t_day:'day',t_sunset:'sunset',t_night:'night',hfNext:'Hands-free: raise both arms for 2 seconds to start the next level.',hfRetry:'Hands-free: raise both arms for 2 seconds to try again.',campNow:'Level {n}: {name} ({tier})',w_candy:'Dream Castle',w_dino:'Dino Valley',tg_candy:'Your body is the controller. Run to a pink dream castle, hop over candy rolls, duck under flower arches and collect sparkly gems.',tg_dino:'Your body is the controller. Race through a land of dinosaurs and volcanoes, leap giant bones and squat through dino skeletons.',w_jungle:'Jungle Temple',w_winter:'Frozen Peak',w_city:'Neon City',w_space:'Space Escape',tg_city:'Your body is the controller. Sprint across night rooftops, slide under lasers and leap over barriers.',tg_space:'Your body is the controller. Escape along a floating space track, dodge asteroids and squat through station tunnels.',tg_jungle:'Your body is the controller. Step left and right, jump and squat your way through an ancient jungle temple.',tg_winter:'Your body is the controller. Dodge ice blocks, jump snowy logs and squat through ice caves on a frozen mountain.',
 lives:'Lives',t_life:'Ouch! {n} left',over:'Out of lives!',overMsg:'Back to the start. You\u2019ve got this!',tryAgain:'Start over',
 modeCam:'Camera',modeTouch:'Touch & keys',start:'Start',best:'Best',
 camHint:'Lean your phone upright, step back 2–3 m and play with your whole body.',
@@ -495,7 +543,7 @@ done:'Workout complete!',s_score:'Score',s_coins:'Coins',s_acc:'Accuracy',s_time
 kcalNote:'About {n} kcal burned (rough estimate for a 70 kg adult).',again:'Play again',next:'Next level',home:'Home',handsfree:'Hands-free: raise both arms for 2 seconds to play again.',
 t_shield:'Spirit shield!',t_saved:'Shield saved you!',t_best:'New best score!',t_go:'GO!',t_tunnel:'Tunnel cleared!',
 touchHud:'Swipe ← → to move, ↑ jump, ↓ squat (hold), two-finger tap = arms up',min:'min'},
-hr:{gfx_tv:'TV (Smart View)',gfx_tvTip:'TV način: lakša grafika i 30 sličica u sekundi, da mobitel stigne i zrcaliti ekran.',gfx:'Grafika',gfx_auto:'Auto',gfx_high:'Visoka',gfx_medium:'Srednja',gfx_low:'Niska',l_name:'Ime',namePh:'Upiši svoje ime',player:'Igrač',plTitle:'Igrači',plNote:'Svaki igrač ima svoj avatar, nivoe i najbolje rezultate na ovom uređaju.',plAddL:'Novi igrač',plAddFirst:'Kako se zoveš?',plAddBtn:'Dodaj',plSaveBtn:'Spremi',plPlay:'Igraj',plActive:'Igra sada',plDel:'Obriši',plSure:'Sigurno?',close:'Zatvori',plStats:'{a} nivoa · {s} ★ · najbolje {b}',plWelcome:'Bok {n}!',passedN:'Bravo, {n}!',st_denied:'Pristup kameri je blokiran',st_dismissed:'Kamera nije dopuštena',retryCam:'Ponovno pitaj za kameru',reloadPage:'Osvježi stranicu',chTitleBlocked:'Preglednik je blokirao kameru za ovu igru',chBlockedWhy:'Nakon što stisneš Blokiraj, stranica više ne smije pitati. Uključi je ručno u 4 brza koraka:',chTitleDismissed:'Stisni gumb ispod i odaberi Dopusti',chA1:'Dodirni <b>ikonu lijevo od web adrese</b> (kao na slici).',chA2:'Dodirni <b>Dozvole</b> (ili Postavke web-mjesta).',chA3:'Za <b>Kameru</b> odaberi <b>Dopusti</b>.',chA4:'Stisni <b>Osvježi stranicu</b> ispod.',chI1:'Dodirni <b>aA</b> lijevo u traci s adresom.',chI2:'Dodirni <b>Postavke web-stranice</b>.',chI3:'Za <b>Kameru</b> odaberi <b>Dopusti</b>.',chI4:'Stisni <b>Osvježi stranicu</b> ispod.',chD1:'Klikni <b>ikonu lijevo od web adrese</b>.',chD2:'Uključi <b>Kameru</b>.',chD3:'Klikni <b>Osvježi stranicu</b> ispod.',camWord:'Kamera',ch1:'Dodirni ikonu lijevo od web adrese (lokot ili klizači).',ch2:'Otvori Dozvole i za Kameru odaberi Dopusti.',ch3:'Vrati se ovdje i stisni Pokušaj ponovno. Ako se ništa ne promijeni, osvježi stranicu.',chIos:'iPhone: dodirni "aA" u traci s adresom, zatim Postavke web-stranice, pa Kamera: Dopusti.',l_sex:'Tijelo',sx_f:'Žensko',sx_m:'Muško',l_biceps:'Biceps',l_triceps:'Triceps',fsEnter:'Cijeli zaslon',fsExit:'Izađi iz cijelog zaslona',avBtn:'Avatar',avTitle:'Tvoj avatar',avRandom:'Nasumično',avReset:'Poništi',avSave:'Spremi',av_front:'Sprijeda',av_back:'Straga',a_idle:'Stoji',a_run:'Trči',a_jump:'Skok',a_squat:'Čučanj',tb_body:'Tijelo',tb_face:'Lice',tb_hair:'Kosa',tb_clothes:'Odjeća',tb_extras:'Obuća i dodaci',l_skin:'Boja kože',l_preset:'Brzi tip tijela',p_slim:'Vitko',p_ath:'Atletsko',p_mus:'Mišićavo',p_curvy:'S oblinama',l_height:'Visina',l_shoulders:'Ramena',l_chest:'Prsa / grudi',l_arms:'Ruke',l_waist:'Struk',l_hips:'Bokovi',l_glutes:'Stražnjica',l_thighs:'Bedra',l_calves:'Listovi',l_muscle:'Definicija mišića',l_face:'Oblik lica',f_oval:'Ovalno',f_round:'Okruglo',f_square:'Četvrtasto',f_long:'Duguljasto',l_eye:'Boja očiju',l_brow:'Obrve',br_0:'Tanke',br_1:'Srednje',br_2:'Guste',l_nose:'Veličina nosa',l_lip:'Usne',l_beard:'Brada i brkovi',bd_none:'Bez',bd_stubble:'Neobrijano',bd_mous:'Brkovi',bd_beard:'Brada',bd_full:'Puna brada',l_freckles:'Pjegice',l_hair:'Frizura',h_buzz:'Na nulu',h_short:'Kratka',h_side:'Razdjeljak',h_curly:'Kovrčava',h_afro:'Afro',h_long:'Duga',h_pony:'Rep',h_bun:'Punđa',h_braids:'Pletenice',l_hairC:'Boja kose',l_top:'Gornji dio',t_tank:'Majica bez rukava',t_tee:'Majica',t_long:'Dugi rukav',t_bra:'Sportski grudnjak',t_hoodie:'Hudica',l_topC:'Boja gornjeg dijela',l_topP:'Uzorak',pt_solid:'Jednobojno',pt_stripe:'Pruga',pt_two:'Dvobojno',l_bottom:'Donji dio',b_shorts:'Kratke hlače',b_run:'Trkaće hlačice',b_leg:'Tajice',b_jog:'Trenirka',b_skirt:'Sportska suknja',l_botC:'Boja donjeg dijela',l_socks:'Čarape',s_none:'Bez',s_ankle:'Niske',s_crew:'Visoke',l_sockC:'Boja čarapa',l_shoe:'Boja tenisica',l_sole:'Boja potplata',l_head:'Na glavi',hw_none:'Ništa',hw_band:'Traka za kosu',hw_cap:'Šilterica',hw_capb:'Šilterica naopako',hw_beanie:'Kapa',l_headC:'Boja dodataka',l_back:'Na leđima',bk_none:'Ništa',bk_pack:'Ruksak',bk_bib:'Startni broj',l_wrist:'Znojnice',l_glasses:'Sunčane naočale',on:'Da',off:'Ne',avSaved:'Avatar spremljen!',w_gym:'Fitnes park',tg_gym:'Tvoje tijelo je kontroler. Juri po atletskoj stazi, preskači prepone, sagni se ispod šipki i skupljaj svježe voće na putu do postolja.',t_platforms:'Platforme! Preskoči rupe',t_narrow:'Uska staza! Ostani na daskama',t_cave:'U tunel!',tipsH:['Popij gutljaj vode.','Protresi ruke i noge.','Udahni na nos, izdahni na usta.','Zavrti ramenima nekoliko puta.','Malo istegni listove.','Odlično. Doskoči mekano, savijenih koljena.'],t_finish:'Cilj!',t_temple:'Stigao si do hrama!',finishWord:'CILJ',autoOn:'Auto nastavak: uključen',autoOff:'Auto nastavak: isključen',autoMsg:'Sljedeći nivo za',autoTip:'Popij gutljaj vode i odmori se.',devNote:'Developerski način: svi nivoi otključani',animalsL:'Životinje',an_snake:'Zmija',an_monkey:'Majmun',an_croc:'Krokodil',an_birds:'Papige',an_tiger:'Tigar',an_elephant:'Slon',an_rhino:'Nosorog',tip_snake:'zaobiđi je',tip_monkey:'čučni ispod grane',tip_duck:'čučni ispod',tip_croc:'preskoči ga',tip_birds:'čučni ispod njih',tip_tiger:'zaobiđi ga',tip_elephant:'zauzima dvije trake',tip_rhino:'juri prema tebi, makni se iz trake',newAnimal:'Novo: {a}! {tip}',lv_names:['Sunčana staza','Riječni prijelaz','Bambusov gaj','Maglovite ruševine','Litice slapova','Cvjetna dolina','Drevne stepenice','Močvarna staza','Mostovi u krošnjama','Zlatni hram','Šuma krijesnica','Majmunski greben','Gljivarska udolina','Rub vulkana','Vrh Sunčevog hrama'],adventure:'Avantura',level:'Nivo',mapBtn:'Karta',cont:'Nastavi',play:'Igraj',retry:'Pokušaj ponovno',nextLvl:'Sljedeći nivo',passed:'Nivo prijeđen!',mapProg:'{a} od 45 nivoa · {s} ★',tierLock:'Prijeđi svih 15 nivoa ({p}) za otključavanje',unlocked:'{t} otključan!',lockedLvl:'Prvo prijeđi prethodni nivo',allDone:'Prešao si svih 45 nivoa!',dur:'Vrijeme',t_day:'dan',t_sunset:'zalazak',t_night:'noć',hfNext:'Bez ruku: podigni obje ruke na 2 sekunde za sljedeći nivo.',hfRetry:'Bez ruku: podigni obje ruke na 2 sekunde za novi pokušaj.',campNow:'Nivo {n}: {name} ({tier})',w_candy:'Dvorac iz snova',w_dino:'Dolina dinosaura',tg_candy:'Tvoje tijelo je kontroler. Trči do ružičastog dvorca iz snova, preskači slatkiše, sagni se ispod cvjetnih lukova i skupljaj svjetlucave dragulje.',tg_dino:'Tvoje tijelo je kontroler. Juri kroz zemlju dinosaura i vulkana, preskači divovske kosti i čučni kroz kosture dinosaura.',w_jungle:'Hram u džungli',w_winter:'Ledeni vrh',w_city:'Neonski grad',w_space:'Svemirski bijeg',tg_city:'Tvoje tijelo je kontroler. Juri po krovovima noću, provuci se ispod lasera i preskači barijere.',tg_space:'Tvoje tijelo je kontroler. Bježi po svemirskoj stazi, izbjegavaj asteroide i čučni kroz tunele stanice.',tg_jungle:'Tvoje tijelo je kontroler. Korakni lijevo i desno, skači i čučni kroz drevni hram u džungli.',tg_winter:'Tvoje tijelo je kontroler. Izbjegavaj ledene blokove, skači preko snježnih debala i čučni kroz ledene špilje na smrznutoj planini.',
+hr:{dailyBtn:'⭐ Dnevni izazov',dailyDone:'⭐ Dnevni ✓',progBtn:'📈 Napredak',warmBtn:'🧘 Zagrijavanje',coolBtn:'🧘 Istezanje',progTitle:'Tvoj napredak',streak:'{n} {d} zaredom',streak0:'Započni niz danas!',streakSub:'dana zaredom s treningom',wkKcal:'kcal ovaj tjedan',wkMin:'aktivnih minuta',wkMoves:'pokreta ovaj tjedan',goal:'Tjedni cilj (WHO): {m} / 150 aktivnih minuta',goalDone:'Tjedni cilj ostvaren! 🎉',allTime:'Ukupno: {k} kcal · {m} min · {s} treninga',kcalHow:'Kalorije su procjena: igra svake sekunde ocijeni tvoj napor prema onome što kamera vidi (skokovi, čučnjevi, koraci, pokret tijela) po MET vrijednostima iz 2024 Compendium of Physical Activities, pomnoženo s tvojom težinom.',kgSet:'Težina: {kg} kg.',kgDefault:'Težina nije upisana, računam sa 70 kg. Upiši svoju u Avataru za točniju procjenu.',days:['Pon','Uto','Sri','Čet','Pet','Sub','Ned'],kcalLine:'🔥 ≈ {k} kcal · {m} aktivno',kcalSub70:'Procjena za 70 kg. Upiši težinu u Avataru za točniju procjenu.',kcalSubKg:'Procjena za {kg} kg (MET metoda).',l_kg:'Težina',dailyName:'Dnevni izazov',dailyWin:'Dnevni izazov završen!',dailyStreak:'🔥 {n} {d} zaredom!',dailyAgain:'Današnji je već gotov, novi stiže sutra. Igraš ponovno?',warmQ:'Prvo zagrijavanje?',warmWhy:'2 minute laganih pokreta pripreme mišiće i zglobove, pa bolje skačeš i izbjegneš istegnuća.',warmYes:'Zagrij se (2 min)',warmNo:'Preskoči',warmNever:'Ne pitaj više',warmTitle:'Zagrijavanje',coolTitle:'Istezanje i smirivanje',rtSkip:'Iduća vježba',rtEnd:'Završi',rtDone:'Odlično! 💪',ex_march:'Marš u mjestu',ex_armc:'Kruženje rukama',ex_side:'Koraci u stranu',ex_knee:'Podizanje koljena',ex_squat:'Čučnjevi',ex_jack:'Jumping jack',ex_reach:'Istezanje prema gore',ex_bendL:'Bočno istezanje lijevo',ex_bendR:'Bočno istezanje desno',ex_shoulder:'Kruženje ramenima',ex_breathe:'Duboko disanje',cue_march:'Lagano podiži koljena i maši rukama.',cue_armc:'Veliki spori krugovi ispruženim rukama.',cue_side:'Korak lijevo pa desno, lagano na prstima.',cue_knee:'Svako koljeno podigni do visine kuka.',cue_squat:'Stopala u širini ramena, sjedni unatrag, prsa gore.',cue_jack:'Skoči u raskorak s rukama gore, pa natrag skupa.',cue_reach:'Ispruži obje ruke što više možeš. Diši.',cue_bendL:'Ruke gore, lagano se nagni ulijevo.',cue_bendR:'Ruke gore, lagano se nagni udesno.',cue_shoulder:'Polako kruži ramenima unatrag.',cue_breathe:'Udah na nos 4 sekunde, izdah 6.',stCam:'Kamera broji ponavljanja',stTouch:'Dodirni ekran (ili Space) za svako ponavljanje',stDone:'Stanica prijeđena! +30',stTime:'Vrijeme je isteklo, idemo dalje!',s_knee:'Podizanje koljena',s_jack:'Jumping jack',gfx_tv:'TV (Smart View)',gfx_tvTip:'TV način: lakša grafika i 30 sličica u sekundi, da mobitel stigne i zrcaliti ekran.',gfx:'Grafika',gfx_auto:'Auto',gfx_high:'Visoka',gfx_medium:'Srednja',gfx_low:'Niska',l_name:'Ime',namePh:'Upiši svoje ime',player:'Igrač',plTitle:'Igrači',plNote:'Svaki igrač ima svoj avatar, nivoe i najbolje rezultate na ovom uređaju.',plAddL:'Novi igrač',plAddFirst:'Kako se zoveš?',plAddBtn:'Dodaj',plSaveBtn:'Spremi',plPlay:'Igraj',plActive:'Igra sada',plDel:'Obriši',plSure:'Sigurno?',close:'Zatvori',plStats:'{a} nivoa · {s} ★ · najbolje {b}',plWelcome:'Bok {n}!',passedN:'Bravo, {n}!',st_denied:'Pristup kameri je blokiran',st_dismissed:'Kamera nije dopuštena',retryCam:'Ponovno pitaj za kameru',reloadPage:'Osvježi stranicu',chTitleBlocked:'Preglednik je blokirao kameru za ovu igru',chBlockedWhy:'Nakon što stisneš Blokiraj, stranica više ne smije pitati. Uključi je ručno u 4 brza koraka:',chTitleDismissed:'Stisni gumb ispod i odaberi Dopusti',chA1:'Dodirni <b>ikonu lijevo od web adrese</b> (kao na slici).',chA2:'Dodirni <b>Dozvole</b> (ili Postavke web-mjesta).',chA3:'Za <b>Kameru</b> odaberi <b>Dopusti</b>.',chA4:'Stisni <b>Osvježi stranicu</b> ispod.',chI1:'Dodirni <b>aA</b> lijevo u traci s adresom.',chI2:'Dodirni <b>Postavke web-stranice</b>.',chI3:'Za <b>Kameru</b> odaberi <b>Dopusti</b>.',chI4:'Stisni <b>Osvježi stranicu</b> ispod.',chD1:'Klikni <b>ikonu lijevo od web adrese</b>.',chD2:'Uključi <b>Kameru</b>.',chD3:'Klikni <b>Osvježi stranicu</b> ispod.',camWord:'Kamera',ch1:'Dodirni ikonu lijevo od web adrese (lokot ili klizači).',ch2:'Otvori Dozvole i za Kameru odaberi Dopusti.',ch3:'Vrati se ovdje i stisni Pokušaj ponovno. Ako se ništa ne promijeni, osvježi stranicu.',chIos:'iPhone: dodirni "aA" u traci s adresom, zatim Postavke web-stranice, pa Kamera: Dopusti.',l_sex:'Tijelo',sx_f:'Žensko',sx_m:'Muško',l_biceps:'Biceps',l_triceps:'Triceps',fsEnter:'Cijeli zaslon',fsExit:'Izađi iz cijelog zaslona',avBtn:'Avatar',avTitle:'Tvoj avatar',avRandom:'Nasumično',avReset:'Poništi',avSave:'Spremi',av_front:'Sprijeda',av_back:'Straga',a_idle:'Stoji',a_run:'Trči',a_jump:'Skok',a_squat:'Čučanj',tb_body:'Tijelo',tb_face:'Lice',tb_hair:'Kosa',tb_clothes:'Odjeća',tb_extras:'Obuća i dodaci',l_skin:'Boja kože',l_preset:'Brzi tip tijela',p_slim:'Vitko',p_ath:'Atletsko',p_mus:'Mišićavo',p_curvy:'S oblinama',l_height:'Visina',l_shoulders:'Ramena',l_chest:'Prsa / grudi',l_arms:'Ruke',l_waist:'Struk',l_hips:'Bokovi',l_glutes:'Stražnjica',l_thighs:'Bedra',l_calves:'Listovi',l_muscle:'Definicija mišića',l_face:'Oblik lica',f_oval:'Ovalno',f_round:'Okruglo',f_square:'Četvrtasto',f_long:'Duguljasto',l_eye:'Boja očiju',l_brow:'Obrve',br_0:'Tanke',br_1:'Srednje',br_2:'Guste',l_nose:'Veličina nosa',l_lip:'Usne',l_beard:'Brada i brkovi',bd_none:'Bez',bd_stubble:'Neobrijano',bd_mous:'Brkovi',bd_beard:'Brada',bd_full:'Puna brada',l_freckles:'Pjegice',l_hair:'Frizura',h_buzz:'Na nulu',h_short:'Kratka',h_side:'Razdjeljak',h_curly:'Kovrčava',h_afro:'Afro',h_long:'Duga',h_pony:'Rep',h_bun:'Punđa',h_braids:'Pletenice',l_hairC:'Boja kose',l_top:'Gornji dio',t_tank:'Majica bez rukava',t_tee:'Majica',t_long:'Dugi rukav',t_bra:'Sportski grudnjak',t_hoodie:'Hudica',l_topC:'Boja gornjeg dijela',l_topP:'Uzorak',pt_solid:'Jednobojno',pt_stripe:'Pruga',pt_two:'Dvobojno',l_bottom:'Donji dio',b_shorts:'Kratke hlače',b_run:'Trkaće hlačice',b_leg:'Tajice',b_jog:'Trenirka',b_skirt:'Sportska suknja',l_botC:'Boja donjeg dijela',l_socks:'Čarape',s_none:'Bez',s_ankle:'Niske',s_crew:'Visoke',l_sockC:'Boja čarapa',l_shoe:'Boja tenisica',l_sole:'Boja potplata',l_head:'Na glavi',hw_none:'Ništa',hw_band:'Traka za kosu',hw_cap:'Šilterica',hw_capb:'Šilterica naopako',hw_beanie:'Kapa',l_headC:'Boja dodataka',l_back:'Na leđima',bk_none:'Ništa',bk_pack:'Ruksak',bk_bib:'Startni broj',l_wrist:'Znojnice',l_glasses:'Sunčane naočale',on:'Da',off:'Ne',avSaved:'Avatar spremljen!',w_gym:'Fitnes park',tg_gym:'Tvoje tijelo je kontroler. Juri po atletskoj stazi, preskači prepone, sagni se ispod šipki i skupljaj svježe voće na putu do postolja.',t_platforms:'Platforme! Preskoči rupe',t_narrow:'Uska staza! Ostani na daskama',t_cave:'U tunel!',tipsH:['Popij gutljaj vode.','Protresi ruke i noge.','Udahni na nos, izdahni na usta.','Zavrti ramenima nekoliko puta.','Malo istegni listove.','Odlično. Doskoči mekano, savijenih koljena.'],t_finish:'Cilj!',t_temple:'Stigao si do hrama!',finishWord:'CILJ',autoOn:'Auto nastavak: uključen',autoOff:'Auto nastavak: isključen',autoMsg:'Sljedeći nivo za',autoTip:'Popij gutljaj vode i odmori se.',devNote:'Developerski način: svi nivoi otključani',animalsL:'Životinje',an_snake:'Zmija',an_monkey:'Majmun',an_croc:'Krokodil',an_birds:'Papige',an_tiger:'Tigar',an_elephant:'Slon',an_rhino:'Nosorog',tip_snake:'zaobiđi je',tip_monkey:'čučni ispod grane',tip_duck:'čučni ispod',tip_croc:'preskoči ga',tip_birds:'čučni ispod njih',tip_tiger:'zaobiđi ga',tip_elephant:'zauzima dvije trake',tip_rhino:'juri prema tebi, makni se iz trake',newAnimal:'Novo: {a}! {tip}',lv_names:['Sunčana staza','Riječni prijelaz','Bambusov gaj','Maglovite ruševine','Litice slapova','Cvjetna dolina','Drevne stepenice','Močvarna staza','Mostovi u krošnjama','Zlatni hram','Šuma krijesnica','Majmunski greben','Gljivarska udolina','Rub vulkana','Vrh Sunčevog hrama'],adventure:'Avantura',level:'Nivo',mapBtn:'Karta',cont:'Nastavi',play:'Igraj',retry:'Pokušaj ponovno',nextLvl:'Sljedeći nivo',passed:'Nivo prijeđen!',mapProg:'{a} od 45 nivoa · {s} ★',tierLock:'Prijeđi svih 15 nivoa ({p}) za otključavanje',unlocked:'{t} otključan!',lockedLvl:'Prvo prijeđi prethodni nivo',allDone:'Prešao si svih 45 nivoa!',dur:'Vrijeme',t_day:'dan',t_sunset:'zalazak',t_night:'noć',hfNext:'Bez ruku: podigni obje ruke na 2 sekunde za sljedeći nivo.',hfRetry:'Bez ruku: podigni obje ruke na 2 sekunde za novi pokušaj.',campNow:'Nivo {n}: {name} ({tier})',w_candy:'Dvorac iz snova',w_dino:'Dolina dinosaura',tg_candy:'Tvoje tijelo je kontroler. Trči do ružičastog dvorca iz snova, preskači slatkiše, sagni se ispod cvjetnih lukova i skupljaj svjetlucave dragulje.',tg_dino:'Tvoje tijelo je kontroler. Juri kroz zemlju dinosaura i vulkana, preskači divovske kosti i čučni kroz kosture dinosaura.',w_jungle:'Hram u džungli',w_winter:'Ledeni vrh',w_city:'Neonski grad',w_space:'Svemirski bijeg',tg_city:'Tvoje tijelo je kontroler. Juri po krovovima noću, provuci se ispod lasera i preskači barijere.',tg_space:'Tvoje tijelo je kontroler. Bježi po svemirskoj stazi, izbjegavaj asteroide i čučni kroz tunele stanice.',tg_jungle:'Tvoje tijelo je kontroler. Korakni lijevo i desno, skači i čučni kroz drevni hram u džungli.',tg_winter:'Tvoje tijelo je kontroler. Izbjegavaj ledene blokove, skači preko snježnih debala i čučni kroz ledene špilje na smrznutoj planini.',
 lives:'Životi',t_life:'Au! Još {n}',over:'Nema više života!',overMsg:'Kreće se ispočetka. Možeš ti to!',tryAgain:'Kreni ispočetka',
 modeCam:'Kamera',modeTouch:'Dodir i tipke',start:'Kreni',best:'Rekord',
 camHint:'Nasloni mobitel uspravno, odmakni se 2–3 m i igraj cijelim tijelom.',
@@ -520,7 +568,7 @@ t_shield:'Duhovni štit!',t_saved:'Štit te spasio!',t_best:'Novi rekord!',t_go:
 touchHud:'Povuci ← → za kretanje, ↑ skok, ↓ čučanj (drži), dodir s dva prsta = ruke gore',min:'min'}};
 const raw={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}},keys(){try{return Object.keys(localStorage)}catch(e){return[]}}};
 // Local players: each one keeps their own avatar, progress and best scores on this device (accounts come later).
-const PKEYS=/^mq_(avatar|best_|lbest_|prog_|level$|world$)/;
+const PKEYS=/^mq_(avatar|best_|lbest_|prog_|level$|world$|hist$|warmday$)/;
 const cleanName=v=>String(v||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16);
 let PROFS=null,firstRun=false;try{PROFS=JSON.parse(raw.get('mq_players')||'null')}catch(e){}
 if(!PROFS||!Array.isArray(PROFS.list)||!PROFS.list.length){firstRun=true;PROFS={cur:'p1',list:[{id:'p1',name:''}]};
@@ -812,7 +860,7 @@ makeScenery();
 
 /* ---------- game state ---------- */
 const G={feat:[],state:'home',t:0,dist:0,speed:5,target:5,obs:[],parts:[],nextZ:FAR,score:0,coins:0,combo:0,cleared:0,hits:0,
- counts:{jump:0,squat:0,step:0,arms:0},shield:0,stumble:0,inv:0,plan:[],pi:0,pt:0,workIdx:0,elapsed:0,gid:0,flash:0};
+ counts:{jump:0,squat:0,step:0,arms:0,knee:0,jack:0},shield:0,stumble:0,inv:0,plan:[],pi:0,pt:0,workIdx:0,elapsed:0,gid:0,flash:0};
 const PL={x:0,lane:1,air:0,airT:0,crouch:false,arms:false,run:0};
 const JUMP_DUR=.78,JUMP_H=1.15;
 
@@ -826,7 +874,7 @@ const sfx={coin:()=>{tone(988,.08,'square',.04);setTimeout(()=>tone(1319,.1,'squ
 
 /* ---------- UI helpers ---------- */
 function show(id,on=true){$('#'+id).classList.toggle('on',on)}
-function only(...ids){for(const s of['home','setup','hud','rest','pause','results','map','avatar','players'])show(s,ids.includes(s))}
+function only(...ids){for(const s of['home','setup','hud','rest','pause','results','map','avatar','players','progScr','routine','warmAsk','station'])show(s,ids.includes(s))}
 let toastT=0;function toast(msg,ms=1100){const e=$('#toast');e.textContent=msg;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),ms)}
 const icon=(k,size=30)=>`<svg viewBox="0 0 32 32" width="${size}" height="${size}" aria-hidden="true"><use href="#i-${k}"/></svg>`;
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -834,7 +882,7 @@ const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60
 function renderHome(){
  document.documentElement.lang=lang;
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
-$('#gfxBtn').textContent=t('gfx')+': '+t('gfx_'+gfxMode);
+$('#gfxBtn').textContent=t('gfx')+': '+t('gfx_'+gfxMode);renderTrainRow();
  $('#playerBtn').textContent='\u{1F464} '+(curProf().name||t('player'));$('#playerBtn').title=t('plTitle');
  $('#kicker').textContent=t('w_'+world);$('#tagline').textContent=t('tg_'+world);
  $('#worlds').innerHTML=WORLDS.map(w=>`<button class="wbtn" data-world="${w}" aria-pressed="${w===world}"><i style="background:${SWATCH[w]}"></i>${t('w_'+w)}</button>`).join('');
@@ -882,7 +930,7 @@ function renderAvCtl(){
   return''}).join('');
  document.querySelectorAll('#avView button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===avView));
  document.querySelectorAll('#avAnim button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===avAnim))}
-function openAvatar(){clearWorld();avSaved=JSON.stringify(AV);$('#avName').value=curProf().name;$('#avName').placeholder=t('namePh');G.state='avatar';only('avatar');document.querySelectorAll('#avatar [data-t]').forEach(e=>e.textContent=t(e.dataset.t));renderAvCtl();sizeAv()}
+function openAvatar(){clearWorld();avSaved=JSON.stringify(AV);$('#avName').value=curProf().name;$('#avKg').value=curProf().kg||'';$('#avName').placeholder=t('namePh');G.state='avatar';only('avatar');document.querySelectorAll('#avatar [data-t]').forEach(e=>e.textContent=t(e.dataset.t));renderAvCtl();sizeAv()}
 function sizeAv(){const c=$('#avCanvas'),d=Math.min(window.devicePixelRatio||1,2);c.width=Math.max(10,Math.round(c.clientWidth*d));c.height=Math.max(10,Math.round(c.clientHeight*d))}
 addEventListener('resize',()=>{if(G.state==='avatar')sizeAv()});
 function drawAvPreview(dt){const c=$('#avCanvas'),g=c.getContext('2d'),w=c.width,h=c.height;if(!w)return;avT+=dt;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);
@@ -899,7 +947,7 @@ $('#avView').addEventListener('click',e=>{const b=e.target.closest('[data-v]');i
 $('#avAnim').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;avAnim=b.dataset.a;avT=0;renderAvCtl()});
 $('#avRandom').addEventListener('click',()=>{const r=a=>a[Math.floor(Math.random()*a.length)];for(const tab of Object.values(AVS))for(const c of tab){const[type,key]=c;if(type==='sw')AV[key]=r(c[2]);else if(type==='sl'){const mn=c[2]??0,mx=c[3]??1;AV[key]=+(mn+Math.random()*(mx-mn)).toFixed(2)}else if(type==='ch')AV[key]=r(c[2])[0];else if(type==='tg')AV[key]=Math.random()<.3}renderAvCtl()});
 $('#avReset').addEventListener('click',()=>{AV=Object.assign({},AV_DEF);renderAvCtl()});
-$('#avSave').addEventListener('click',()=>{curProf().name=cleanName($('#avName').value);saveProfs();store.set('mq_avatar',JSON.stringify(AV));avSaved=JSON.stringify(AV);toast(t('avSaved'));goHome()});
+$('#avSave').addEventListener('click',()=>{curProf().name=cleanName($('#avName').value);{const kg=Math.round(+$('#avKg').value);curProf().kg=kg>=20&&kg<=250?kg:0}saveProfs();store.set('mq_avatar',JSON.stringify(AV));avSaved=JSON.stringify(AV);toast(t('avSaved'));goHome()});
 $('#avName').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 $('#avBack').addEventListener('click',()=>{if(avSaved)AV=JSON.parse(avSaved);goHome()});
 const FS_IN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff8e6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -917,7 +965,7 @@ renderHome();
 const MP='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21';
 const MODEL='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
 const video=$('#cam');
-const Pose={lm:null,landmarker:null,stream:null,lastVT:-1,sm:null,base:null,hist:[],seen:0,lostT:0,
+const Pose={reps:{knee:0,jack:0,squat:0},kn:[0,0],jOpen:0,motionRate:0,mp:null,lm:null,landmarker:null,stream:null,lastVT:-1,sm:null,base:null,hist:[],seen:0,lostT:0,
  st:{lane:1,crouch:false,arms:false,visible:false,full:false},jumpArmed:true,armsHoldT:0};
 async function startCamera(){
  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)throw new Error('insecure');
@@ -945,6 +993,7 @@ function analyze(now){
  cur.torso=Math.max(.04,cur.hy-cur.sy);
  const a=.6;Pose.sm=Pose.sm?{sy:Pose.sm.sy+(cur.sy-Pose.sm.sy)*a,hy:Pose.sm.hy+(cur.hy-Pose.sm.hy)*a,cx:Pose.sm.cx+(cur.cx-Pose.sm.cx)*a,torso:Pose.sm.torso+(cur.torso-Pose.sm.torso)*.3}:cur;
  const s=Pose.sm;
+ if(Pose.mp){const dtp=Math.max(.001,(now-Pose.mp.t)/1000),inst=(Math.abs(s.hy-Pose.mp.hy)+Math.abs(s.cx-Pose.mp.cx))/s.torso/dtp;if(dtp<.5)Pose.motionRate+=(Math.min(3,inst)-Pose.motionRate)*Math.min(1,dtp*1.5)}Pose.mp={t:now,hy:s.hy,cx:s.cx};
  Pose.hist.push({t:now,...s});while(Pose.hist.length&&now-Pose.hist[0].t>1300)Pose.hist.shift();
  const B=Pose.base;if(!B)return;
  // lane (positive = player's right). Raw front camera frames are not mirrored.
@@ -960,6 +1009,10 @@ function analyze(now){
  const wasC=st.crouch;
  if(!st.crouch&&drop>.27&&rise<.05)st.crouch=true;else if(st.crouch&&drop<.15)st.crouch=false;
  if(st.crouch&&!wasC&&G.state==='run')G.counts.squat++;
+ if(st.crouch&&!wasC)Pose.reps.squat++;
+ for(const[kn,hp,i]of[[25,23,0],[26,24,1]])if(vis(l,kn)>.4){const rel=(l[kn].y-l[hp].y)/s.torso;if(!Pose.kn[i]&&rel<.5&&!st.crouch){Pose.kn[i]=1;Pose.reps.knee++}else if(Pose.kn[i]&&rel>.68)Pose.kn[i]=0}
+ if(vis(l,27)>.35&&vis(l,28)>.35&&vis(l,15)>.4&&vis(l,16)>.4){const shw=Math.max(.02,Math.abs(l[11].x-l[12].x)),spread=Math.abs(l[27].x-l[28].x)/shw,up=l[15].y<s.sy&&l[16].y<s.sy,down=l[15].y>s.sy&&l[16].y>s.sy;
+  if(!Pose.jOpen&&up&&spread>1.4)Pose.jOpen=1;else if(Pose.jOpen&&down&&spread<1.2){Pose.jOpen=0;Pose.reps.jack++}}
  const nose=vis(l,0)>.5?l[0].y:s.sy-.35*B.torso;
  const wasA=st.arms;st.arms=vis(l,15)>.4&&vis(l,16)>.4&&l[15].y<nose&&l[16].y<nose;
  if(st.arms&&!wasA&&G.state==='run')G.counts.arms++;
@@ -1062,7 +1115,7 @@ function spawn(z){
 function buildPlan(){const L=LV(),p=[];for(let i=0;i<L.rounds;i++){p.push({k:'work',d:L.work,r:i});if(i<L.rounds-1)p.push({k:'rest',d:L.rest,r:i})}return p}
 function resetRun(){hud.lv=null;G.fail=null;G.finT=0;G.finSp=0;G.finTemple=false;G.autoT=0;
  if(CAMP){RNG=mulberry32(CAMP.cfg.seed);G.feat=genFeatures(CAMP.cfg,CAMP.cfg.speed*1.2*CAMP.cfg.work+FAR+40)}else{RNG=Math.random;G.feat=[]}
-Object.assign(G,{t:0,dist:0,speed:0,target:LV().speed,obs:[],parts:[],score:0,coins:0,combo:0,cleared:0,hits:0,counts:{jump:0,squat:0,step:0,arms:0},lives:3,shield:0,stumble:0,inv:0,plan:buildPlan(),pi:0,pt:0,workIdx:0,elapsed:0,armsHold:0});
+Object.assign(G,{t:0,dist:0,speed:0,target:LV().speed,obs:[],parts:[],score:0,coins:0,combo:0,cleared:0,hits:0,counts:{jump:0,squat:0,step:0,arms:0,knee:0,jack:0},eff:null,saved:0,station:null,stQ:[],stPending:null,lives:3,shield:0,stumble:0,inv:0,plan:buildPlan(),pi:0,pt:0,workIdx:0,elapsed:0,armsHold:0});planStations();
  Object.assign(PL,{x:0,lane:1,air:0,airT:0,crouch:false,arms:false});planLane=1;Pose.st.lane=1;
  G.spawnAt=FAR*.55;
  const marks=G.plan.reduce((a,p,i)=>{a.acc+=p.d;if(p.k==='rest')a.list.push(a.acc);return a},{acc:0,list:[]}).list,tot=G.plan.reduce((a,p)=>a+p.d,0);
@@ -1105,13 +1158,13 @@ $('#resumeBtn').addEventListener('click',()=>{if(G.paused==='lost'&&mode==='came
 $('#quitBtn').addEventListener('click',()=>{stopCamera();goHome()});
 $('#againBtn').addEventListener('click',startAgain);
 $('#nextBtn').addEventListener('click',()=>{if(CAMP){const nx=nextAfter(CAMP.tier,CAMP.n);if(nx)startLevel(nx.t,nx.n);return}const ks=Object.keys(LEVELS);level=ks[Math.min(ks.length-1,ks.indexOf(level)+1)];store.set('mq_level',level);startAgain()});
-$('#homeBtn').addEventListener('click',()=>{if(CAMP){openMap();return}stopCamera();goHome()});
+$('#homeBtn').addEventListener('click',()=>{if(CAMP&&!CAMP.daily){openMap();return}stopCamera();goHome()});
 function nextAfter(t,n){if(n<15)return lvlOpen(t,n+1)?{t,n:n+1}:null;const i=TIERS.indexOf(t);if(i<2&&tierOpen(TIERS[i+1]))return{t:TIERS[i+1],n:1};return null}
 function autoUI(){const on=!!(CAMP&&G.state==='results'&&G.autoNx),run=G.autoT>0;$('#autoBox').style.display=on?'':'none';$('#autoBox').classList.toggle('off',!run);$('#autoBtn').textContent=AUTO?t('autoOn'):t('autoOff');$('#mapAuto').textContent=AUTO?t('autoOn'):t('autoOff');
  $('#autoRing').style.display=run?'':'none';$('#autoMsg').style.display=run?'':'none';$('#autoTip').style.display=run?'':'none';$('#autoNext').style.display=run?'':'none';
  if(run){$('#autoNum').textContent=Math.ceil(G.autoT);$('#autoArc').setAttribute('stroke-dasharray',`${(G.autoT/30*213.6).toFixed(1)} 213.6`);$('#autoRing').classList.toggle('soon',G.autoT<=5);$('#autoMsg').textContent=t('autoMsg');$('#autoTip').textContent=(t('tipsH')||[])[((G.autoNx&&G.autoNx.n)||0)%6]||t('autoTip');if(G.autoNx)$('#autoNext').textContent=`${t(G.autoNx.t)} · ${t('level')} ${G.autoNx.n} · ${lvName(G.autoNx.n)}`}}
 function toggleAuto(){AUTO=!AUTO;store.set('mq_auto',AUTO?'1':'0');if(G.state==='results'&&G.autoNx)G.autoT=AUTO?30:0;autoUI()}
-function startLevel(t,n){G.autoT=0;if(!lvlOpen(t,n)){toast(t2('lockedLvl'));return}CAMP={tier:t,n,cfg:campaignLevel(t,n)};setLook(CAMP.cfg);$('#lvlCard').classList.remove('on');startAgain()}
+function startLevel(t,n){G.autoT=0;if(!lvlOpen(t,n)){toast(t2('lockedLvl'));return}CAMP={tier:t,n,cfg:campaignLevel(t,n)};setLook(CAMP.cfg);$('#lvlCard').classList.remove('on');maybeWarm(startAgain)}
 const t2=k=>t(k);
 function openMap(){G.autoT=0;clearWorld();G.state='map';only('map');$('#count').classList.remove('on');renderMap();relWake()}
 function renderMap(){autoUI();
@@ -1137,10 +1190,10 @@ $('#mapBody').addEventListener('click',e=>{const b=e.target.closest('.node');if(
 $('#autoBtn').addEventListener('click',toggleAuto);$('#mapAuto').addEventListener('click',toggleAuto);
 $('#mapBack').addEventListener('click',()=>{$('#lvlCard').classList.remove('on');stopCamera();goHome()});
 function startAgain(){audioInit();resetRun();setupMini();if(mode==='camera'&&Pose.base){beginCountdown()}else startGame()}
-function clearWorld(){G.obs=[];G.parts=[];G.fail=null;G.finT=0;G.speed=0;G.stumble=0;G.flash=0;PL.airT=0;PL.air=0;PL.crouch=false;PL.arms=false;PL.lane=1;PL.x=0;camX=0;$('#prompt').classList.remove('on');$('#toast').classList.remove('on')}
-function goHome(){G.autoT=0;clearWorld();if(CAMP){CAMP=null;setLook(null)}G.state='home';G.target=5;$('#count').classList.remove('on');only('home');renderHome();relWake()}
+function clearWorld(){if(G.eff&&!G.saved&&G.elapsed>20){G.saved=1;saveSession(false)}G.station=null;G.stPending=null;show('station',false);DEMO.c=null;G.obs=[];G.parts=[];G.fail=null;G.finT=0;G.speed=0;G.stumble=0;G.flash=0;PL.airT=0;PL.air=0;PL.crouch=false;PL.arms=false;PL.lane=1;PL.x=0;camX=0;$('#prompt').classList.remove('on');$('#toast').classList.remove('on')}
+function goHome(){G.autoT=0;clearWorld();if(CAMP){CAMP=null;setLook(null)}if(DAILY_PREV){const w=DAILY_PREV;DAILY_PREV=null;useWorld(w)}G.state='home';G.target=5;$('#count').classList.remove('on');only('home');renderHome();relWake()}
 let resumeState='run';
-function pauseGame(why){if(G.state!=='run'&&G.state!=='rest')return;resumeState=G.state;G.paused=why;G.state='paused';
+function pauseGame(why){if(G.state!=='run'&&G.state!=='rest'&&G.state!=='station')return;resumeState=G.state==='station'?'run':G.state;show('station',false);G.paused=why;G.state='paused';
  $('#pauseTitle').textContent=why==='lost'?t('lost'):t('paused');$('#pauseMsg').textContent=why==='lost'?t('lostMsg'):t('pausedMsg');show('pause');$('#prompt').classList.remove('on')}
 function resume(){show('pause',false);G.paused=null;if(resumeState==='rest'){G.state='rest';return}G.state='count';countT=3.999;$('#count').classList.add('on');$('#countNum').textContent='3';sfx.beep()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame('user')});
@@ -1150,18 +1203,23 @@ function finish(win=true){
  G.state='results';only('results');relWake();$('#prompt').classList.remove('on');
  $('#resTitle').textContent=t(win?'done':'over');$('#resMsg').textContent=win?'':t('overMsg');$('#resMsg').style.display=win?'none':'';$('#againBtn').textContent=t(win?'again':'tryAgain');
  const cur=G.plan[G.pi];
- const L=LV(),active=win?G.plan.filter(p=>p.k==='work').reduce((a,p)=>a+p.d,0):G.plan.slice(0,G.pi).filter(p=>p.k==='work').reduce((a,p)=>a+p.d,0)+(cur&&cur.k==='work'?G.pt:0),kcal=Math.round(L.met*3.5*70/200*active/60);
+ const L=LV(),active=win?G.plan.filter(p=>p.k==='work').reduce((a,p)=>a+p.d,0):G.plan.slice(0,G.pi).filter(p=>p.k==='work').reduce((a,p)=>a+p.d,0)+(cur&&cur.k==='work'?G.pt:0),kcal=Math.round(G.eff?G.eff.kcal:L.met*3.5*pKg()/200*active/60);if(!G.saved){G.saved=1;saveSession(win)}
  const acc=G.cleared+G.hits?Math.round(G.cleared/(G.cleared+G.hits)*100):100;
  const bestK='mq_best_'+world+'_'+level,best=+(store.get(bestK)||0),isBest=win&&G.score>best;if(isBest)store.set(bestK,String(G.score));
  const st=[['hero',t('s_score'),G.score+(isBest?' ★':'')],['',t('s_coins'),G.coins],['',t('s_acc'),acc+'%'],['',t('s_time'),fmt(active)],
   ['',t('s_jump'),G.counts.jump],['',t('s_squat'),G.counts.squat],['',t('s_step'),G.counts.step]];
  if(L.icons.includes('arms'))st.push(['',t('s_arms'),G.counts.arms]);
+ if(G.counts.knee)st.push(['',t('s_knee'),G.counts.knee]);if(G.counts.jack)st.push(['',t('s_jack'),G.counts.jack]);
  if(st.length===7)st[0][0]='hero w2';
- $('#kcalNote').textContent=t('kcalNote').replace('{n}',kcal);
+ $('#kcalNote').textContent=t('kcalLine').replace('{k}',kcal).replace('{m}',fmt(G.eff?G.eff.act:active));$('#kcalSub').textContent=curProf().kg?t('kcalSubKg').replace('{kg}',pKg()):t('kcalSub70');show('station',false);DEMO.c=null;
  $('#stats').innerHTML=st.map(([c,k,v])=>`<div class="stat ${c}"><b>${v}</b><span>${k}</span></div>`).join('');
  $('#nextBtn').style.display=(level==='advanced'||!win)?'none':'';
  $('#handsfree').textContent=mode==='camera'?t('handsfree'):'';
  $('#resStars').style.display='none';$('#homeBtn').textContent=t('home');
+ if(CAMP&&CAMP.daily){$('#resTitle').textContent=t(win?'dailyWin':'over');$('#resMsg').textContent=t('dailyName')+' · '+t('w_'+world);$('#resMsg').style.display='';$('#resStars').style.display='none';
+  $('#nextBtn').style.display='none';$('#againBtn').textContent=t('retry');$('#againBtn').classList.remove('gold');$('#homeBtn').textContent=t('home');$('#coolBtn').classList.add('gold');G.autoNx=null;G.autoT=0;
+  if(win)setTimeout(()=>toast(t('dailyStreak').replace('{n}',streakDays()).replace('{d}',dayWord(streakDays()))),700);$('#handsfree').textContent='';autoUI();sfx.gate();return}
+ $('#coolBtn').classList.remove('gold');
  if(CAMP){const{tier:tr,n}=CAMP,stars=win?Math.max(1,G.lives):0,wasT=TIERS.map(tierOpen);
   $('#resTitle').textContent=win?(curProf().name?t('passedN').replace('{n}',curProf().name):t('passed')):t('over');$('#resMsg').textContent=`${t(tr)} · ${t('level')} ${n} · ${lvName(n)}`;$('#resMsg').style.display='';
   $('#resStars').innerHTML=[0,1,2].map(i=>`<i class="${i<stars?'':'off'}">★</i>`).join('');$('#resStars').style.display='block';
@@ -1188,7 +1246,7 @@ function respawn(){const F2=G.fail;G.fail=null;G.inv=1.8;
 function clear(pts){G.cleared++;G.combo=Math.min(G.combo+1,40);G.score+=pts*(1+Math.floor(G.combo/5));sfx.clear()}
 function burst(x,y,c,n=12){for(let i=0;i<n;i++)G.parts.push({x,y,vx:rnd(-240,240),vy:rnd(-360,-60),life:rnd(.4,.8),c})}
 function update(dt,now){
- G.t+=dt;
+ G.t+=dt;effTick(dt);if(G.state==='station')stationTick(dt);
  // pose input
  const camOn=mode==='camera'&&Pose.base;
  if(camOn){PL.lane=Pose.st.lane}
@@ -1200,7 +1258,7 @@ function update(dt,now){
  // speed
  let tgt=G.target;if(G.stumble>0)G.stumble-=dt;
  if(G.fail){tgt=0;G.fail.t+=dt;if(G.fail.t>=G.fail.dur){if(G.lives<=0){G.fail=null;finish(false);return}respawn()}}
- G.speed+=(tgt-G.speed)*Math.min(1,dt*(G.fail?8:2.2));
+ if(G.state==='station')tgt=0;G.speed+=(tgt-G.speed)*Math.min(1,dt*(G.fail?8:G.state==='station'?6:2.2));
  const dz=G.speed*dt;G.dist+=dz;PL.run+=dt*(4+G.speed*.9);G.inv=Math.max(0,G.inv-dt);G.flash=Math.max(0,G.flash-dt);
  for(const s of scenery){s.z-=dz;if(s.z<.9)Object.assign(s,newScene(s.z+FAR))}
  for(const s of farSc){s.z-=dz;if(s.z<2)Object.assign(s,newFar(s.z+FAR))}
@@ -1208,7 +1266,7 @@ function update(dt,now){
   G.pt+=dt;G.elapsed+=dt;const ph=G.plan[G.pi];
   if(ph.k==='work'){
    const travel=(FAR-PZ)/Math.max(G.target,1);
-   if(G.pt<ph.d-travel-.5){G.spawnAt-=dz;if(G.spawnAt<=FAR){G.spawnAt+=spawn(Math.max(G.spawnAt,FAR*.5))}}
+   if(G.pt<ph.d-travel-.5&&!G.stPending){G.spawnAt-=dz;if(G.spawnAt<=FAR){G.spawnAt+=spawn(Math.max(G.spawnAt,FAR*.5))}}
    if(CAMP&&!G.finSp&&G.pi===G.plan.length-1&&G.pt>=ph.d-travel){G.finSp=1;G.obs.push({k:CAMP.n===15&&world==='jungle'?'temple':'finish',z:FAR,g:++G.gid})}}
   if(G.pt>=ph.d&&!(CAMP&&G.pi===G.plan.length-1&&G.pt<ph.d+12)){G.pi++;G.pt=0;
    if(G.pi>=G.plan.length){finish();return}
@@ -1216,6 +1274,7 @@ function update(dt,now){
    if(np.k==='rest'){G.state='rest';G.target=3;G.obs=G.obs.filter(o=>o.k==='coin'&&o.z<FAR*.5);show('rest');$('#restTip').textContent=pick(t('tips'));$('#restNext').textContent=t('nextRound').replace('{n}',np.r+2);$('#prompt').classList.remove('on')}
    else{G.state='run';G.workIdx++;const L=LV();G.target=L.speed*(1+.16*G.workIdx/Math.max(1,L.rounds-1));G.spawnAt=FAR*.6;show('rest',false);toast(t('t_go'));sfx.go()}}
   if(G.state==='rest')$('#restNum').textContent=Math.ceil(G.plan[G.pi].d-G.pt);}
+ if(G.state==='run'&&G.stQ.length&&!G.stPending&&G.elapsed>=G.stQ[0].at){const sq=G.stQ.shift();G.stPending=sq;G.obs=G.obs.filter(o=>o.z<FAR*.62);G.obs.push({k:'station',z:FAR*.95,ex:sq.ex,n:sq.n,g:++G.gid})}
  if(CAMP&&G.state==='run'){const ph=G.plan[G.pi];if(ph)G.target=CAMP.cfg.speed*(1+.08*Math.min(1,G.pt/ph.d))}
  if(CAMP&&G.feat.length&&G.state==='run'){for(const f of G.feat){const rz=f.a-G.dist;
   if(!f.told&&rz<FAR*.55&&rz>0&&(f.k==='platforms'||f.k==='narrow'||f.k==='cave')){f.told=1;toast(t(f.k==='platforms'?'t_platforms':f.k==='narrow'?'t_narrow':'t_cave'),2000)}
@@ -1226,6 +1285,7 @@ function update(dt,now){
  // obstacles
  let promptK=null,promptZ=1e9;
  for(const o of G.obs){o.z-=dz;
+  if(o.k==='station'){const nr=o.z-PZ;if(!o.started&&nr<3.4&&G.state==='run'){o.started=1;startStation(o)}if(o.open)o.lift=Math.min(1,(o.lift||0)+dt*1.4);if(o.lift>=1)o.gone=1;continue}
   if(o.done)continue;
   const near=o.z-PZ;
   if(o.k==='coin'){if(Math.abs(near)<.6&&Math.round(PL.x/LANE)+1===o.lane&&Math.abs(PL.air+.3-o.y)<1.1){o.done=1;o.gone=1;G.coins++;G.score+=5;sfx.coin();const[sx,sy]=P(LX[o.lane],o.y,PZ);burst(sx,sy,'#ffd76a',8)}continue}
@@ -1781,6 +1841,7 @@ function drawBig(g,o,z,p){const[cx,cy,k]=P(o.x,0,z),sw=Math.sin(G.t*2+o.z);g.fil
  if(o.bad){g.globalAlpha*=.35;g.fillStyle='#ef5b3c';blob(g,cx,cy-1.2*k,1.3*k)}}
 function drawObs(g,o){g.__shade=Q.shade;try{drawObs0(g,o)}finally{g.__shade=false;g.globalAlpha=1}}
 function drawObs0(g,o){
+ if(o.k==='station'){drawStation(g,o);return}
  const id=TH.id;
  if(o.k==='tshade'){const zf=Math.max(1.5,o.t.z),zb=Math.min(FAR,o.t.z+o.t.len);if(zb<=zf)return;g.globalAlpha=.3*fade(zf);
   poly(g,[P(-ROADW-.3,0,zf),P(ROADW+.3,0,zf),P(ROADW+.3,0,zb),P(-ROADW-.3,0,zb)],TH.shade);g.globalAlpha=1;return}
@@ -2178,11 +2239,12 @@ function frameBody(now){
    $('#ringArc').setAttribute('stroke-dasharray',`${Math.min(1,calibT/1.2)*100.5} 101`);
    if(calibT>=1.2){setBase();setStatus('st_ready');calibT=0;setupMini();G.state='calibrated';setTimeout(()=>{if(G.state==='calibrated')beginCountdown()},600)}}}
  if(G.state==='count'){countT-=dt;const n=Math.ceil(countT);if(n>0&&$('#countNum').textContent!==String(n)){$('#countNum').textContent=n;sfx.beep()}
-  if(countT<=0){$('#count').classList.remove('on');G.state=G.plan[G.pi]&&G.plan[G.pi].k==='rest'?'rest':'run';if(G.state==='run'){toast(t('t_go'));sfx.go();if(CAMP&&CAMP.cfg.newAnimal&&G.pt<1){const an=CAMP.cfg.newAnimal;setTimeout(()=>{if(G.state==='run')toast(t('newAnimal').replace('{a}',anName(an)).replace('{tip}',anTip(an)),3200)},1300)}}}
+  if(countT<=0){$('#count').classList.remove('on');G.state=G.station?'station':G.plan[G.pi]&&G.plan[G.pi].k==='rest'?'rest':'run';if(G.station)show('station');if(G.state==='run'){toast(t('t_go'));sfx.go();if(CAMP&&CAMP.cfg.newAnimal&&G.pt<1){const an=CAMP.cfg.newAnimal;setTimeout(()=>{if(G.state==='run')toast(t('newAnimal').replace('{a}',anName(an)).replace('{tip}',anTip(an)),3200)},1300)}}}
   G.target=G.state==='count'?3:G.target;if(G.state==='run'){const L=LV();G.target=L.speed*(1+.16*G.workIdx/Math.max(1,L.rounds-1))}}
  if(G.state==='home'||G.state==='map'||G.state==='setup'||G.state==='calibrated'||G.state==='avatar'){G.target=5;PL.lane=1}
  if(G.state==='avatar')drawAvPreview(dt);
- const FROZEN=G.state==='paused'||G.state==='results'||G.state==='home'||G.state==='map'||G.state==='avatar';
+ const FROZEN=G.state==='paused'||G.state==='results'||G.state==='home'||G.state==='map'||G.state==='avatar'||G.state==='routine'||G.state==='routine-ask';
+ if(G.state==='routine')routineTick(dt);if(DEMO.c)drawDemo(DEMO.c,DEMO.ex);
  if(!FROZEN)update(dt,now);
  else if(G.state==='results'){if(G.autoT>0){G.autoT-=dt;if(G.autoT<=0){G.autoT=0;const nx=G.autoNx;if(nx){startLevel(nx.t,nx.n)}}}if(G.state==='results'){hudT+=dt;if(hudT>.1){hudT=0;autoUI()}}
   if(mode==='camera'&&Pose.base){G.armsHold=Pose.st.arms?(G.armsHold||0)+dt:0;if(G.armsHold>2){G.armsHold=0;const nx=CAMP&&G.lives>0?nextAfter(CAMP.tier,CAMP.n):null;if(nx)startLevel(nx.t,nx.n);else startAgain()}}}
@@ -2193,6 +2255,103 @@ function frameBody(now){
  if(G.state==='run'||G.state==='rest'||G.state==='count'){hudT+=dt;if(hudT>.08){hudT=0;hud()}
   if(mode==='camera'){miniT+=dt;if(miniT>.066){miniT=0;drawCam($('#miniCam'),false)}}}
  }
+// ---- Training: effort, calories, history, daily challenge, routines, exercise stations ----
+const pKg=()=>{const kg=+(curProf()&&curProf().kg);return kg>=20&&kg<=250?kg:70};
+function dayKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dayNum(d=new Date()){return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
+function loadHist(){try{const h=JSON.parse(store.get('mq_hist')||'{}');return h&&typeof h==='object'?h:{}}catch(e){return{}}}
+function totalMoves(){const c=G.counts;return c.jump+c.squat+c.step+c.arms+(c.knee||0)+(c.jack||0)}
+/* Effort: every second, actions in the last 10 s (and body motion seen by the camera) are mapped to a MET level
+   from the 2024 Adult Compendium (motion games: 2.3 light, 3.0 light-moderate, 4.0 moderate, 5.0 moderate-vigorous, 7.5 vigorous).
+   kcal = MET x 3.5 x kg / 200 per minute. */
+function effTick(dt){if(!['run','rest','station'].includes(G.state))return;if(!G.eff)G.eff={kcal:0,act:0,vig:0,ring:[],clk:0,met:2.3};const E=G.eff;E.clk+=dt;
+ const c=G.counts,w=c.jump+c.squat+(c.jack||0)+.5*((c.knee||0)+c.step)+.3*c.arms+(G.station?G.station.reps*(G.station.ex==='knee'?.5:1):0);
+ E.ring.push([E.clk,w]);while(E.ring.length>2&&E.clk-E.ring[0][0]>10)E.ring.shift();
+ const span=Math.max(4,E.clk-E.ring[0][0]),rate=(w-E.ring[0][1])/span*60;
+ let met=rate<3?2.3:rate<10?3:rate<20?4:rate<32?5:7.5;
+ if(mode==='camera'&&Pose.base&&Pose.motionRate>.35)met=Math.max(met,Pose.motionRate>.8?5:4);
+ if(G.state==='rest'&&rate<3)met=1.8;
+ E.met=met;E.kcal+=met*3.5*pKg()/200/60*dt;if(met>=3)E.act+=dt;if(met>=6)E.vig+=dt}
+function saveSession(win,extra){const E=G.eff||{kcal:0,act:0,vig:0};const h=loadHist(),d=dayKey(),r=h[d]||(h[d]={kcal:0,act:0,vig:0,moves:0,n:0});
+ r.kcal=Math.round((r.kcal+E.kcal)*10)/10;r.act=Math.round(r.act+E.act);r.vig=Math.round(r.vig+E.vig);r.moves+=extra?extra.moves||0:totalMoves();r.n++;
+ if(!extra&&CAMP&&CAMP.daily&&win){r.dly=1;r.dscore=Math.max(r.dscore||0,G.score)}
+ const keys=Object.keys(h).sort();while(keys.length>120)delete h[keys.shift()];store.set('mq_hist',JSON.stringify(h))}
+function dayWord(n){return lang==='hr'?(n%10===1&&n%100!==11?'dan':'dana'):(n===1?'day':'days')}
+function streakDays(){const h=loadHist();let d=new Date(),n=0;if(!h[dayKey(d)])d.setDate(d.getDate()-1);while(h[dayKey(d)]&&h[dayKey(d)].n>0){n++;d.setDate(d.getDate()-1)}return n}
+function dailyDoneToday(){const r=loadHist()[dayKey()];return!!(r&&r.dly)}
+function renderTrainRow(){const sd=streakDays();$('#dailyBtn').textContent=(dailyDoneToday()?t('dailyDone'):t('dailyBtn'))+(sd?'  🔥'+sd:'');$('#progBtn').textContent=t('progBtn');$('#warmBtn').textContent=t('warmBtn')}
+// progress screen
+function openProgress(){const h=loadHist(),body=$('#progBody'),days=[],now=new Date();const dw=(now.getDay()+6)%7;
+ for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()-dw+i);const r=h[dayKey(d)];days.push({lab:t('days')[i],r,today:i===dw,fut:i>dw})}
+ const wk=days.reduce((a,x)=>{if(x.r){a.k+=x.r.kcal;a.act+=x.r.act;a.vig+=x.r.vig;a.mv+=x.r.moves}return a},{k:0,act:0,vig:0,mv:0});
+ const goalMin=Math.round((wk.act-wk.vig)/60+2*wk.vig/60),mx=Math.max(50,...days.map(x=>x.r?x.r.kcal:0));
+ const all=Object.values(h).reduce((a,r)=>{a.k+=r.kcal;a.m+=r.act;a.n+=r.n;return a},{k:0,m:0,n:0}),sd=streakDays();
+ body.innerHTML=`<div class="pstreak">🔥 <span>${sd?t('streak').replace('{n}',sd).replace('{d}',dayWord(sd)):t('streak0')}</span></div>
+ <div class="pweek">${days.map(x=>`<div class="${x.today?'today':''} ${x.r?'':'none'}"><em>${x.r?Math.round(x.r.kcal):''}</em><b style="height:${x.r?Math.max(4,x.r.kcal/mx*110):3}px"></b><span>${x.lab}</span></div>`).join('')}</div>
+ <div class="ptiles"><div><b>${Math.round(wk.k)}</b><span>${t('wkKcal')}</span></div><div><b>${Math.round(wk.act/60)}</b><span>${t('wkMin')}</span></div><div><b>${wk.mv}</b><span>${t('wkMoves')}</span></div></div>
+ <div class="pgoal"><p>${goalMin>=150?t('goalDone'):t('goal').replace('{m}',goalMin)}</p><div class="stbar"><i style="width:${Math.min(100,goalMin/1.5)}%"></i></div></div>
+ <p class="pnote">${t('allTime').replace('{k}',Math.round(all.k)).replace('{m}',Math.round(all.m/60)).replace('{s}',all.n)}</p>
+ <p class="pnote">${t('kcalHow')} ${curProf().kg?t('kgSet').replace('{kg}',pKg()):t('kgDefault')}</p>`;
+ body.querySelectorAll('.pweek em').forEach(e=>{e.style.fontStyle='normal'});document.querySelectorAll('#progScr [data-t]').forEach(e=>e.textContent=t(e.dataset.t));show('progScr')}
+$('#progBtn').addEventListener('click',openProgress);
+$('#progClose').addEventListener('click',()=>show('progScr',false));
+$('#progCool').addEventListener('click',()=>{show('progScr',false);runRoutine('cool',()=>{only('home');G.state='home';renderHome()})});
+// daily challenge: same level for everyone on a given day
+let DAILY_PREV=null;
+function useWorld(w){world=w;PROG=loadProg();setLook(null);document.body.dataset.world=w}
+function startDaily(){const dn=dayNum(),w=WORLDS[dn%WORLDS.length],tier=['beginner','intermediate','intermediate','advanced'][Math.floor(dn/2)%4],n=(dn*7)%15+1;
+ if(world!==w){DAILY_PREV=DAILY_PREV||world;useWorld(w)}
+ const cfg=Object.assign(campaignLevel(tier,n),{work:200,seed:dn*7919+13,newAnimal:null});CAMP={tier,n,cfg,daily:true};setLook(cfg);maybeWarm(startAgain)}
+$('#dailyBtn').addEventListener('click',()=>{if(dailyDoneToday()){toast(t('dailyAgain'),1800)}startDaily()});
+// exercise stations inside levels
+const STI={knee:'🦵',squat:'🏋️',jack:'🤸'};
+function planStations(){G.stQ=[];G.stPending=null;G.station=null;if(!CAMP)return;const c=CAMP.cfg,tr=c.tier,n=c.n,R2=mulberry32(c.seed+99);
+ let cnt=CAMP.daily?2:tr==='beginner'?(n>=6?1:0):tr==='intermediate'?(n<=5?1:2):2+(n>10?1:0);
+ const pool=tr==='beginner'?['squat','knee']:['knee','squat','jack'],reps={beginner:{knee:16,squat:8,jack:10},intermediate:{knee:20,squat:10,jack:12},advanced:{knee:30,squat:15,jack:20}}[tr];
+ const total=c.work;for(let i=0;i<cnt;i++){const at=total*(i+1)/(cnt+1);if(at>total-28)break;const ex=pool[(Math.floor(R2()*pool.length)+i)%pool.length];G.stQ.push({at,ex,n:reps[ex]})}}
+function startStation(o){G.state='station';G.target=0;const repsNow=Pose.reps[o.ex]||0;G.station={o,ex:o.ex,n:o.n,base:repsNow,manual:0,reps:0,t:0,lim:Math.max(28,o.n*2.2)};
+ $('#stName').textContent=STI[o.ex]+' '+t('ex_'+o.ex);$('#stTot').textContent=o.n;$('#stNum').textContent='0';$('#stBar').style.width='0%';
+ $('#stHint').textContent=t(mode==='camera'&&Pose.base?'stCam':'stTouch');DEMO.c=$('#stDemo');DEMO.ex=o.ex;show('station');$('#prompt').classList.remove('on');sfx.beep()}
+function stationTick(dt){const S=G.station;if(!S)return;S.t+=dt;const r=Math.max(0,(Pose.reps[S.ex]||0)-S.base)+S.manual;
+ if(r!==S.reps){S.reps=r;$('#stNum').textContent=Math.min(r,S.n);$('#stBar').style.width=Math.min(100,r/S.n*100)+'%';if(r<=S.n)tone(520+r*14,.07,'sine',.05)}
+ if(r>=S.n)endStation(true);else if(S.t>=S.lim)endStation(false)}
+function endStation(ok){const S=G.station;if(!S)return;G.counts[S.ex]=(G.counts[S.ex]||0)+Math.min(S.reps,S.n);S.o.open=1;G.station=null;G.stPending=null;G.spawnAt=FAR*.7;G.state='run';show('station',false);DEMO.c=null;
+ if(ok){G.score+=30;G.cleared++;sfx.gate();confetti();toast(t('stDone'),1500)}else toast(t('stTime'),1500)}
+function stManual(){if(G.state==='station'&&G.station){G.station.manual++}}
+document.addEventListener('pointerdown',e=>{if(G.state==='station'&&!e.target.closest('button'))stManual()});
+window.addEventListener('keydown',e=>{if(G.state==='station'&&[' ','ArrowUp','w','W','Enter'].includes(e.key)){e.preventDefault();stManual()}});
+function drawStation(g,o){const lift=(o.lift||0)*3,[x1,y1,k]=P(-ROADW-.15,0,o.z),[x2,y2]=P(ROADW+.15,0,o.z);if(k<=0||o.z<.5)return;
+ const pt=P(0,3.6+lift*.3,o.z)[1],top=P(0,3.4+lift,o.z)[1],bt=P(0,2.45+lift,o.z)[1];g.globalAlpha=Math.min(1,fade(o.z))*(1-(o.lift||0)*.6);
+ g.fillStyle='#dfe6ec';g.fillRect(x1-.13*k,pt,.26*k,y1-pt);g.fillRect(x2-.13*k,pt,.26*k,y2-pt);
+ g.fillStyle='#ff7a3c';rr(g,x1-.1*k,top,x2-x1+.2*k,bt-top,.18*k);g.fill();g.fillStyle='#ffd76a';rr(g,x1,top+(bt-top)*.78,x2-x1,(bt-top)*.12,.05*k);g.fill();
+ g.fillStyle='#fff';g.font=`800 ${Math.max(8,.4*k)}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(`${STI[o.ex]} ${t('ex_'+o.ex).toUpperCase()} ×${o.n}`,(x1+x2)/2,top+(bt-top)*.42,x2-x1-.2*k);g.textAlign='start';g.textBaseline='alphabetic';g.globalAlpha=1}
+// demo avatar for stations and routines
+const DEMO={c:null,ex:null};
+function drawDemo(c,ex,tt){const g=c.getContext('2d'),w=c.width,h=c.height;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);const t2=performance.now()/1000;
+ let st={view:'front',ph:0,idle:true,t:t2},dx=0,rot=0,sc=h*.52,dy=0;
+ if(ex==='march'){st={view:'front',ph:t2*5,t:t2}}else if(ex==='knee'){st={view:'front',ph:t2*8,t:t2}}
+ else if(ex==='squat'){st.crouch=Math.sin(t2*2.6)>0}else if(ex==='jack'){const on=Math.sin(t2*5)>0;st.arms=on;st.air=on;dy=on?-h*.04:0}
+ else if(ex==='armc'){st.arms=Math.sin(t2*4)>0}else if(ex==='side'){dx=Math.sin(t2*2.2)*w*.16;st={view:'front',ph:t2*4,t:t2}}
+ else if(ex==='reach'){st.arms=true;dy=-Math.abs(Math.sin(t2*1.2))*h*.015}else if(ex==='bendL'||ex==='bendR'){st.arms=true;rot=(ex==='bendL'?-1:1)*(.12+.06*Math.sin(t2*1.4))}
+ else if(ex==='shoulder'){dy=Math.sin(t2*3)*h*.008}else if(ex==='breathe'){sc*=1+.012*Math.sin(t2*1.3)}
+ g.translate(w/2+dx,h*.95+dy);g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(0,0,w*.22,h*.025,0,0,7);g.fill();g.translate(0,-h*.0);g.save();g.translate(0,-h*.42);g.rotate(rot);g.translate(0,h*.42);g.scale(sc,sc);try{drawAvatar(g,AV,st)}catch(e){}g.restore()}
+// warm-up and cool-down routines
+const ROUT={warm:[['march',30],['armc',20],['side',25],['knee',25],['squat',25],['jack',20]],cool:[['reach',20],['bendL',15],['bendR',15],['shoulder',20],['breathe',25]]};
+let RT=null;
+function runRoutine(kind,done){clearWorld();RT={kind,list:ROUT[kind],i:0,t:0,done,kcal:0};G.state='routine';only('routine');$('#rtTitle').textContent=t(kind==='warm'?'warmTitle':'coolTitle');DEMO.c=$('#rtDemo');rtShow();wakeLock()}
+function rtShow(){const[ex,d]=RT.list[RT.i];DEMO.ex=ex;$('#rtName').textContent=t('ex_'+ex);$('#rtCue').textContent=t('cue_'+ex);$('#rtDots').innerHTML=RT.list.map((_,i)=>`<i class="${i<RT.i?'done':i===RT.i?'on':''}"></i>`).join('');RT.t=0;sfx.beep()}
+function routineTick(dt){if(!RT)return;const[ex,d]=RT.list[RT.i];RT.t+=dt;RT.kcal+=(RT.kind==='warm'?3.5:2.3)*3.5*pKg()/200/60*dt;RT.act=(RT.act||0)+(RT.kind==='warm'?dt:0);
+ $('#rtTime').textContent=Math.max(0,Math.ceil(d-RT.t));$('#rtBar').style.width=Math.min(100,RT.t/d*100)+'%';if(RT.t>=d)rtNext()}
+function rtNext(){if(!RT)return;RT.i++;if(RT.i>=RT.list.length){rtFinish();return}rtShow()}
+function rtFinish(){if(!RT)return;const r=RT;RT=null;DEMO.c=null;if(r.kind==='warm')store.set('mq_warmday',dayKey());
+ if(r.kcal>.5){G.eff={kcal:r.kcal,act:r.act||0,vig:0};saveSession(true,{moves:0});G.eff=null}toast(t('rtDone'),1200);sfx.gate();r.done&&r.done()}
+$('#rtSkip').addEventListener('click',rtNext);
+$('#rtEnd').addEventListener('click',rtFinish);
+function maybeWarm(cb){if(store.get('mq_warm')==='0'||store.get('mq_warmday')===dayKey()){cb();return}
+ G.state='routine-ask';only('warmAsk');document.querySelectorAll('#warmAsk [data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#warmNever').checked=false;
+ $('#warmYes').onclick=()=>runRoutine('warm',cb);$('#warmNo').onclick=()=>{if($('#warmNever').checked)store.set('mq_warm','0');store.set('mq_warmday',dayKey());cb()}}
+$('#warmBtn').addEventListener('click',()=>runRoutine('warm',()=>{G.state='home';only('home');renderHome()}));
+$('#coolBtn').addEventListener('click',()=>{G.autoT=0;const daily=CAMP&&CAMP.daily,back=()=>{if(CAMP&&!daily)openMap();else goHome()};stopCamera();runRoutine('cool',back)});
 // ---- Local players ----
 function profStats(id){let a=0,st=0,b=0;for(const w of WORLDS){let p=null;try{p=JSON.parse(raw.get('mq_'+id+':mq_prog_'+w)||'null')}catch(e){}if(p)for(const tr of TIERS)if(Array.isArray(p[tr]))for(const v of p[tr]){if(v>0)a++;st+=+v||0}}
  const pre='mq_'+id+':mq_lbest_';for(const k of raw.keys())if(k.startsWith(pre))b=Math.max(b,+raw.get(k)||0);return{a,st,b}}
@@ -2221,7 +2380,7 @@ $('#plAdd').addEventListener('submit',e=>{e.preventDefault();const nm=cleanName(
  const id='p'+Date.now().toString(36);PROFS.list.push({id,name:nm});PROFS.cur=id;saveProfs();try{sessionStorage.setItem('mq_openAv','1')}catch(e){}location.reload()});
 try{if(sessionStorage.getItem('mq_openAv')){sessionStorage.removeItem('mq_openAv');openAvatar()}else if(firstRun||!curProf().name)openPlayers()}catch(e){}
 requestAnimationFrame(frame);
-window.__mq={setQ:l=>setQuality(l),get Q(){return Q},DBG,sprStats:()=>({n:SPR.size,px:sprPx,b:SPRB.size}),get PROFS(){return PROFS},raw,hit:(t)=>hit(t),get AV(){return AV},get world(){return world},get CAMP(){return CAMP},PROG:()=>PROG,startLevel:(a,b)=>startLevel(a,b),openMap:()=>openMap(),G,PL,Pose,LEVELS,setLevel:l=>{level=l},feed:(lm,now)=>{Pose.lm=lm;analyze(now)},setBase,calibrate};
+window.__mq={get G2(){return G},startDaily,runRoutine,planStations,loadHist,streakDays,openProgress,stManual,get RT(){return RT},setQ:l=>setQuality(l),get Q(){return Q},DBG,sprStats:()=>({n:SPR.size,px:sprPx,b:SPRB.size}),get PROFS(){return PROFS},raw,hit:(t)=>hit(t),get AV(){return AV},get world(){return world},get CAMP(){return CAMP},PROG:()=>PROG,startLevel:(a,b)=>startLevel(a,b),openMap:()=>openMap(),G,PL,Pose,LEVELS,setLevel:l=>{level=l},feed:(lm,now)=>{Pose.lm=lm;analyze(now)},setBase,calibrate};
 }
 </script>
 </body>
