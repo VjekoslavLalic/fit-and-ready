@@ -9,6 +9,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MoveQuest">
 <title>MoveQuest: Jungle Temple</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -390,11 +392,13 @@ html body #home .wbtn i{width:36px;height:36px;border-radius:10px}
 @media (min-width:761px) and (orientation:landscape) and (max-height:620px){.tile{min-height:68px}.tile small{display:none}.hero{padding:12px}.tagline{display:none}}
 
 /* ---- map screen ---- */
-html body #map.screen{padding:calc(env(safe-area-inset-top) + 10px) 12px 0;justify-content:flex-start}
+html body #map.screen{padding:calc(env(safe-area-inset-top) + 10px) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));justify-content:flex-start}
+#map .mapscroll{padding-bottom:max(16px,env(safe-area-inset-bottom))}
 #map .mapwrap{width:min(720px,100%)}
 #map .maphead{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;padding-bottom:8px}
 #map #mapBack{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;font-size:22px}
 #map .maphead h2{font-size:clamp(19px,4.6vw,28px);line-height:1.1;margin:0}
+#map .maphead .grow{min-width:0}#map .maphead h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#map #mapProg{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
 #map #mapProg{font-size:13px;margin-top:2px}
 #map #mapAuto{min-height:40px;font-size:13px;padding:6px 12px;max-width:150px;white-space:normal;line-height:1.15}
 .maptabs{grid-column:1/-1;width:100%!important;display:flex!important;overflow-x:auto;scrollbar-width:none}.maptabs::-webkit-scrollbar{display:none}
