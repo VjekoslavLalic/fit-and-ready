@@ -387,7 +387,7 @@ html body #home .wbtn i{width:36px;height:36px;border-radius:10px}
 @media (max-width:360px){#walletChip{display:none}.bigplay{font-size:21px!important}}
 @media (orientation:landscape) and (min-width:761px) and (max-height:860px){html body #home .homewrap{gap:9px}.hero{padding:12px 14px;gap:8px}.tile{min-height:62px;padding:8px 10px}.tile small{display:none}.tile.hot small{display:block}.bigplay{min-height:52px}html body #home .kicker{font-size:30px}}
 @media (orientation:landscape) and (min-width:761px) and (max-height:740px){.tagline,#home .hint{display:none}.secthead{display:none}}
-@media (min-width:1600px) and (min-height:900px){html body #home .homewrap{zoom:1.4}}
+
 @media (orientation:landscape) and (max-width:1000px) and (max-height:500px){html body #home.screen{background:linear-gradient(90deg,rgba(var(--hb),.95),rgba(var(--hb),.85))}html body #home .homewrap{width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:14px;row-gap:8px;align-content:start}.htop{grid-column:1/-1}.hero{grid-column:1;grid-row:2/5}html body #home .worlds{grid-column:2;grid-row:2}.tiles{grid-column:2;grid-row:3}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tile.hot{grid-column:1/-1;flex-direction:row;gap:10px;min-height:44px}.tagline,#home .hint,.secthead{display:none}.tile{min-height:54px;padding:6px 8px}.tile small{display:none}.tile .ti{font-size:19px}.hero{padding:10px 12px;gap:6px}.bigplay{min-height:46px;font-size:20px!important}html body #home .kicker{font-size:24px}.logo{font-size:26px}.chip{height:34px}}
 @media (min-width:761px) and (orientation:landscape) and (max-height:620px){.tile{min-height:68px}.tile small{display:none}.hero{padding:12px}.tagline{display:none}}
 
@@ -409,6 +409,13 @@ html body #map.screen{padding:calc(env(safe-area-inset-top) + 10px) max(12px,env
 .xnode.locked{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.25)!important}.xnode.canopen{background:rgba(255,214,106,.25)!important;border-color:var(--gold2)!important;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,214,106,.5)}50%{box-shadow:0 0 0 10px rgba(255,214,106,0)}}
 @media (max-width:560px){#map #mapAuto{font-size:12px;padding:4px 10px;max-width:118px}#map .node .nm{font-size:12.5px}}
+
+/* bigger UI on laptops and TVs (scale set from the window size) */
+@media (orientation:landscape) and (min-width:1100px){
+ html body #home .homewrap,html body #map .mapwrap,.screen.overlay>.card,#setup>.card,#results>.card,#hud>.row,#hud>.hint,#hud #miniWrap,.stationbox,.bossbar,#lvlCard{zoom:var(--ui,1)}
+ html body #home .homewrap{width:min(640px,46vw)}
+ html body #home.screen{background:linear-gradient(90deg,rgba(var(--hb),.94) 0%,rgba(var(--hb),.86) 40%,rgba(var(--hb),.25) 62%,rgba(var(--hb),0) 76%)}
+}
 </style>
 </head>
 <body>
@@ -965,9 +972,12 @@ let gfxMode=GFXM.includes(store.get('mq_gfx'))?store.get('mq_gfx'):'auto';
 const gfxLevel=m=>m==='low'||m==='tv'?0:m==='medium'?1:2;
 let qLevel=gfxLevel(gfxMode),Q=QL[qLevel];
 function setQuality(l){l=Math.max(0,Math.min(2,l));qWarm=0;if(l===qLevel)return;qLevel=l;Q=QL[l];sprClear();resize()}
-function resize(){if(innerWidth<40||innerHeight<40)return;DPR=Math.min(window.devicePixelRatio||1,Q.dpr);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+function uiScale(){const w=innerWidth,h=innerHeight,s=w>h&&w>=1100?Math.max(1,Math.min(1.9,Math.min(w/1280,h/760))):1;document.documentElement.style.setProperty('--ui',s.toFixed(3))}
+function resize(){if(innerWidth<40||innerHeight<40)return;uiScale();DPR=Math.min(window.devicePixelRatio||1,Q.dpr);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
  const port=W<H,phone=Math.min(W,H)<620;CB=phone?(port?4:3):0;let k;if(port)k=Math.min((W/2)/1.7,H*.15);else if(phone)k=Math.min(H*.3,(W/2)/2.6);else k=Math.min(H/PZ,W*.92/(ROADW*2+.6));
- F=k*(PZ+CB);HOR=H*(port?0.3:phone?0.35:0.37);CAMH=(H*(port?0.86:phone?0.88:0.87)-HOR)/k;CX=W/2;CAMF=port?.45:.35;}
+ F=k*(PZ+CB);HOR=H*(port?0.3:phone?0.35:0.37);CAMH=(H*(port?0.86:phone?0.88:0.87)-HOR)/k;CX=W/2;CAMF=port?.45:.35;HOMER=0;}
+let HOMER=0;// right edge of the home menu on wide screens, so the runner stands in the free space beside it
+function homeCX(){if(G.state!=='home'||W<=H||W<1100)return W/2;if(!HOMER){const e=document.querySelector('#home .homewrap');HOMER=e?e.getBoundingClientRect().right:0}return HOMER>0&&HOMER<W*.75?(HOMER+W)/2:W/2}
 addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,300));if(window.visualViewport)visualViewport.addEventListener('resize',resize);resize();
 let camX=0;
 const P=(x,y,z)=>{const s=F/(z+CB);return[CX+(x-camX)*s,HOR+(CAMH-y)*s,s]};
@@ -1119,14 +1129,37 @@ async function startCamera(){
  try{const tr=Pose.stream.getVideoTracks()[0],cap=tr.getCapabilities?tr.getCapabilities():{};if(cap.zoom&&cap.zoom.min<(tr.getSettings().zoom||1))await tr.applyConstraints({advanced:[{zoom:cap.zoom.min}]})}catch(e){}
  video.srcObject=Pose.stream;await video.play().catch(()=>{});}
 function stopCamera(){if(Pose.stream){Pose.stream.getTracks().forEach(tr=>tr.stop());Pose.stream=null;video.srcObject=null}}
+// Pose tracking runs in a background worker so the game keeps drawing smoothly; if that is not possible it runs here as before.
+const TRK={w:null,ready:false,busy:false,fail:store.get('mq_trk')==='main',sent:0,got:0};
+function workerSrc(){return `
+let lm=null;
+self.onmessage=async e=>{const m=e.data;
+ if(m.type==='init'){try{const v=await import(m.mp+'/vision_bundle.mjs');const f=await v.FilesetResolver.forVisionTasks(m.mp+'/wasm');
+  const o=d=>({baseOptions:{modelAssetPath:m.model,delegate:d},canvas:new OffscreenCanvas(1,1),runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5});
+  try{lm=await v.PoseLandmarker.createFromOptions(f,o('GPU'))}catch(err){lm=await v.PoseLandmarker.createFromOptions(f,o('CPU'))}
+  self.postMessage({type:'ready'})}catch(err){self.postMessage({type:'fail',msg:String(err&&err.message||err)})}}
+ else if(m.type==='frame'){let r=null;try{r=lm.detectForVideo(m.bmp,m.ts)}catch(err){}try{m.bmp.close()}catch(err){}
+  const L=r&&r.landmarks&&r.landmarks[0];self.postMessage({type:'res',ts:m.ts,lm:L?L.map(p=>({x:p.x,y:p.y,z:p.z,visibility:p.visibility})):null})}};`}
+function initWorker(){return new Promise((res,rej)=>{if(TRK.fail||typeof Worker==='undefined'||typeof createImageBitmap==='undefined'||typeof OffscreenCanvas==='undefined'){rej(new Error('no worker'));return}
+ let w;try{w=new Worker(URL.createObjectURL(new Blob([workerSrc()],{type:'text/javascript'})),{type:'module'})}catch(e){rej(e);return}
+ const to=setTimeout(()=>{try{w.terminate()}catch(e){}rej(new Error('timeout'))},25000);
+ w.onerror=e=>{clearTimeout(to);try{w.terminate()}catch(x){}rej(new Error('worker error'))};
+ w.onmessage=e=>{const m=e.data;if(m.type==='ready'){clearTimeout(to);TRK.w=w;TRK.ready=true;w.onmessage=onWorkerMsg;res()}else if(m.type==='fail'){clearTimeout(to);try{w.terminate()}catch(x){}rej(new Error(m.msg))}};
+ w.postMessage({type:'init',mp:MP,model:MODEL})})}
+function onWorkerMsg(e){const m=e.data;if(m.type!=='res')return;TRK.busy=false;TRK.got++;Pose.lm=m.lm;analyze(m.ts);if(REP.on&&Pose.lm)repTick(Pose.lm)}
 async function loadModel(){
  if(Pose.landmarker)return;
+ try{await initWorker();Pose.landmarker={worker:true};return}catch(e){console.warn('tracking worker unavailable, using main thread:',e&&e.message)}
  const vision=await import(MP+'/vision_bundle.mjs');
  const files=await vision.FilesetResolver.forVisionTasks(MP+'/wasm');
  const opts=d=>({baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5});
  try{Pose.landmarker=await vision.PoseLandmarker.createFromOptions(files,opts('GPU'))}catch(e){Pose.landmarker=await vision.PoseLandmarker.createFromOptions(files,opts('CPU'))}}
 function poseTick(now){
  if(!Pose.landmarker||video.readyState<2||video.currentTime===Pose.lastVT)return false;
+ if(Pose.landmarker.worker){if(TRK.busy&&now-TRK.sentT<1500)return false;Pose.lastVT=video.currentTime;TRK.busy=true;TRK.sentT=now;TRK.sent++;
+  createImageBitmap(video).then(bmp=>{TRK.w.postMessage({type:'frame',bmp,ts:now},[bmp])}).catch(()=>{TRK.busy=false});
+  if(TRK.sent>90&&TRK.got===0){try{TRK.w.terminate()}catch(e){}TRK.fail=true;store.set('mq_trk','main');Pose.landmarker=null;loadModel().catch(()=>{})}
+  return true}
  Pose.lastVT=video.currentTime;
  let res;try{res=Pose.landmarker.detectForVideo(video,now)}catch(e){return false}
  Pose.lm=res&&res.landmarks&&res.landmarks[0]||null;analyze(now);if(REP.on&&Pose.lm)repTick(Pose.lm);return true;}
@@ -1146,18 +1179,30 @@ function analyze(now){
  let vUp=0,vDn=0,vLat=0;{const h=Pose.hist;let o=null;for(let i=h.length-2;i>=0;i--){if(now-h[i].t>=70){o=h[i];break}}if(o){const dt2=Math.max(.03,(now-o.t)/1000);vUp=(o.hy-s.hy)/B.torso/dt2;vDn=(s.sy-o.sy)/B.torso/dt2;vLat=(o.cx-s.cx)/B.torso/dt2*(flip?-1:1)}}
  Pose.vel={up:vUp,dn:vDn,lat:vLat};
  // lane (positive = player's right). Raw front camera frames are not mirrored.
- const lat=(B.cx-s.cx)/B.torso*(flip?-1:1);
- let L=st.lane;
- const lp=lat+Math.max(-.25,Math.min(.25,vLat*.08));
- if(L===1){if(lp>.5)L=2;else if(lp<-.5)L=0}
- else if(L===2){if(lat<.35)L=lat<-.6?0:1}
- else{if(lat>-.35)L=lat>.6?2:1}
+ // B.cx is where the middle lane is; it re-centres itself while you stand still, so lanes follow where you really are.
+ const sg=flip?-1:1,LW=.9,lat=(B.cx-s.cx)/B.torso*sg;
+ let L=st.lane;const nowS=now/1000;
+ // 1) a quick sideways step moves one lane right away
+ {const h=Pose.hist;let o=null;for(let i=h.length-1;i>=0;i--){if(now-h[i].t>=260){o=h[i];break}}
+  const disp=o?(o.cx-s.cx)/B.torso*sg:0;if(Math.abs(vLat)>1.25&&Math.abs(disp)>.32&&nowS-(Pose.stepT||0)>.38){const d=disp>0?1:-1;if(L+d>=0&&L+d<=2){L+=d;Pose.stepT=nowS}}}
+ // 2) position zones with hysteresis (backup for slow moves)
+ const lp=lat-(L-1)*LW;
+ if(lp>.55&&L<2)L++;else if(lp<-.55&&L>0)L--;
  if(L!==st.lane){st.lane=L;if(G.state==='run')G.counts.step++}
- const rise=(B.hy-s.hy)/B.torso,drop=(s.sy-B.sy)/B.torso;
- if(Pose.jumpArmed&&(rise>.17||rise>.07&&vUp>1.1)){Pose.jumpArmed=false;onJump()}
- if(rise<.06)Pose.jumpArmed=true;
+ // 3) self-calibration: while standing still, pull the middle-lane reference so your spot matches your lane
+ Pose.stillT=Math.abs(vLat)<.25&&Math.abs(vUp)<.4?(Pose.stillT||0)+1:0;
+ if(Pose.stillT>12){const want=s.cx+(L-1)*LW*B.torso*sg;B.cx+=(want-B.cx)*.04}
+ const rise=(B.hy-s.hy)/B.torso,drop=(s.sy-B.sy)/B.torso,hipDrop=(s.hy-B.hy)/B.torso;
+ // jump: a clear rise, or a fast push up out of a dip (getting ready to jump is not a squat)
+ let low=s.hy;for(const o of Pose.hist)if(now-o.t<550&&o.hy>low)low=o.hy;const fromDip=(low-s.hy)/B.torso;
+ if(Pose.jumpArmed&&(rise>.17||rise>.06&&vUp>1.1||fromDip>.22&&vUp>1.3&&rise>-.05)){Pose.jumpArmed=false;Pose.crT=0;if(st.crouch&&now-(Pose.crStart||0)<400){st.crouch=false;Pose.undoSq=1}st.crouch=false;onJump()}
+ if(rise<.06&&vUp<.6)Pose.jumpArmed=true;
  const wasC=st.crouch;
- if(!st.crouch&&rise<.05&&(drop>.27||drop>.15&&vDn>.9))st.crouch=true;else if(st.crouch&&drop<.15)st.crouch=false;
+ // squat: only a real, deep squat that settles for a moment (a small knee bend or a jump dip does not count)
+ const deep=drop>.36&&hipDrop>.16,settled=vUp<.5&&vDn<1.2;
+ Pose.crT=deep&&settled?(Pose.crT||0)+1:deep?(Pose.crT||0):0;
+ if(!st.crouch&&(Pose.crT>=5||drop>.62&&hipDrop>.32&&vUp<.3&&Pose.crT>=2)){st.crouch=true;Pose.crStart=now}else if(st.crouch&&drop<.2)st.crouch=false;
+ if(Pose.undoSq){Pose.undoSq=0;if(G.counts.squat>0)G.counts.squat--;if(Pose.reps.squat>0)Pose.reps.squat--}
  if(st.crouch&&!wasC&&G.state==='run')G.counts.squat++;
  if(st.crouch&&!wasC)Pose.reps.squat++;
  for(const[kn,hp,i]of[[25,23,0],[26,24,1]])if(vis(l,kn)>.4){const rel=(l[kn].y-l[hp].y)/s.torso;if(!Pose.kn[i]&&rel<.5&&!st.crouch){Pose.kn[i]=1;Pose.reps.knee++}else if(Pose.kn[i]&&rel>.68)Pose.kn[i]=0}
@@ -1173,7 +1218,7 @@ function analyze(now){
   if(G.state==='paused'&&Pose.upT>2){Pose.upT=0;resume()}}
  if(st.arms&&!wasA&&G.state==='run')G.counts.arms++;
  // slow drift correction while standing neutral
- if(!st.crouch&&Math.abs(rise)<.06&&Math.abs(drop)<.1){B.sy+=(s.sy-B.sy)*.01;B.hy+=(s.hy-B.hy)*.01;B.torso+=(s.torso-B.torso)*.01}}
+ if(!st.crouch&&PL.airT<=0&&Math.abs(rise)<.08&&Math.abs(drop)<.12&&Math.abs(vUp)<.4){B.sy+=(s.sy-B.sy)*.015;B.hy+=(s.hy-B.hy)*.015;B.torso+=(s.torso-B.torso)*.015}}
 function calibrate(now){
  const h=Pose.hist;if(!Pose.st.full||h.length<8||now-h[0].t<1100)return 0;
  const m=k=>h.reduce((q,o)=>q+o[k],0)/h.length,tor=m('torso');
@@ -2451,6 +2496,7 @@ function frameBody(now){
   if(countT<=0){$('#count').classList.remove('on');if(G.resumeSpd){G.speed=G.resumeSpd;G.resumeSpd=0}G.state=G.station?'station':G.plan[G.pi]&&G.plan[G.pi].k==='rest'?'rest':'run';if(G.station)show('station');if(G.state==='run'){toast(t('t_go'));sfx.go();if(CAMP&&CAMP.cfg.newAnimal&&G.pt<1){const an=CAMP.cfg.newAnimal;setTimeout(()=>{if(G.state==='run')toast(t('newAnimal').replace('{a}',anName(an)).replace('{tip}',anTip(an)),3200)},1300)}}}
   G.target=G.state==='count'?3:G.target;if(G.state==='run'){const L=LV();G.target=L.speed*(1+.16*G.workIdx/Math.max(1,L.rounds-1))}}
  if(G.state==='home'||G.state==='map'||G.state==='setup'||G.state==='calibrated'||G.state==='avatar'){G.target=5;PL.lane=1}
+ {const t=homeCX();CX+=Math.abs(t-CX)<1?t-CX:(t-CX)*Math.min(1,dt*6)}
  if(G.state==='avatar')drawAvPreview(dt);
  const FROZEN=G.state==='paused'||G.state==='results'||G.state==='home'||G.state==='map'||G.state==='avatar'||G.state==='routine'||G.state==='routine-ask';
  if(G.state==='routine')routineTick(dt);if(DEMO.c)drawDemo(DEMO.c,DEMO.ex);
@@ -2989,7 +3035,7 @@ $('#plAdd').addEventListener('submit',e=>{e.preventDefault();const nm=cleanName(
  const id='p'+Date.now().toString(36);PROFS.list.push({id,name:nm});PROFS.cur=id;saveProfs();try{sessionStorage.setItem('mq_openAv','1')}catch(e){}location.reload()});
 try{if(sessionStorage.getItem('mq_openAv')){sessionStorage.removeItem('mq_openAv');openAvatar()}else if(firstRun||!curProf().name)openPlayers()}catch(e){}
 requestAnimationFrame(frame);
-window.__mq={fairPass,laneSet,drawFigure,FIGX:()=>Object.keys(FIGX),startExtra,extraData,get mapTab(){return mapTab},get REP(){return REP},repTick,openEx,offerTask,get TASK(){return TASK},openBonus,startAdv,advCfg,swingX,spikeH,draw:()=>draw(),P:(a,b,c)=>P(a,b,c),get ROADW(){return ROADW},get FAR(){return FAR},get dims(){return[W,H,DPR]},get DUEL(){return DUEL},duelNext,keys,startBonus,renderLb,setPlayerLive,addWallet,wallet,renderShop,givePw,get MUS(){return MUS},bossDamage,get G2(){return G},startDaily,runRoutine,planStations,loadHist,streakDays,openProgress,stManual,get RT(){return RT},setQ:l=>setQuality(l),get Q(){return Q},DBG,sprStats:()=>({n:SPR.size,px:sprPx,b:SPRB.size}),get PROFS(){return PROFS},raw,hit:(t)=>hit(t),get AV(){return AV},get world(){return world},get CAMP(){return CAMP},PROG:()=>PROG,startLevel:(a,b)=>startLevel(a,b),openMap:()=>openMap(),G,PL,Pose,LEVELS,setLevel:l=>{level=l},feed:(lm,now)=>{Pose.lm=lm;analyze(now)},setBase,calibrate};
+window.__mq={get TRK(){return TRK},fairPass,laneSet,drawFigure,FIGX:()=>Object.keys(FIGX),startExtra,extraData,get mapTab(){return mapTab},get REP(){return REP},repTick,openEx,offerTask,get TASK(){return TASK},openBonus,startAdv,advCfg,swingX,spikeH,draw:()=>draw(),P:(a,b,c)=>P(a,b,c),get ROADW(){return ROADW},get FAR(){return FAR},get dims(){return[W,H,DPR]},get DUEL(){return DUEL},duelNext,keys,startBonus,renderLb,setPlayerLive,addWallet,wallet,renderShop,givePw,get MUS(){return MUS},bossDamage,get G2(){return G},startDaily,runRoutine,planStations,loadHist,streakDays,openProgress,stManual,get RT(){return RT},setQ:l=>setQuality(l),get Q(){return Q},DBG,sprStats:()=>({n:SPR.size,px:sprPx,b:SPRB.size}),get PROFS(){return PROFS},raw,hit:(t)=>hit(t),get AV(){return AV},get world(){return world},get CAMP(){return CAMP},PROG:()=>PROG,startLevel:(a,b)=>startLevel(a,b),openMap:()=>openMap(),G,PL,Pose,LEVELS,setLevel:l=>{level=l},feed:(lm,now)=>{Pose.lm=lm;analyze(now)},setBase,calibrate};
 }
 </script>
 </body>
