@@ -1240,16 +1240,17 @@ function pickupOK(lane,z){const d=G.dist+z,f=featAt(d)||featAt(d+1)||featAt(d-1)
  if(f.k==='narrow'){const w=laneAt(f,d);return lane===w&&lane===laneAt(f,d+1.5)&&lane===laneAt(f,d-1.5)}
  if(f.k==='platforms')return!f.gaps.some(gp=>d>gp.d-1.6&&d<gp.d+3.4);return!tunnelAt(z,lane)}
 function tunnelAt(z,lane){return G.obs.some(o=>o.k==='tunnel'&&z>o.z-1.5&&z<o.z+o.len+1.5&&o.coinLane!=null&&o.coinLane!==lane)}
+function shiftLane(){if(RNG()<.7){const opts=[planLane-1,planLane+1].filter(l=>l>=0&&l<=2);return opts[Math.floor(RNG()*opts.length)]}return planLane}
 function coinTrail(lane,z0,n,arc){for(let i=0;i<n;i++)if(pickupOK(lane,z0+i*1.3))G.obs.push({k:'coin',fi:(i+lane)%3,lane,z:z0+i*1.3,y:arc?.55+Math.sin(i/(n-1)*Math.PI)*1.2:.55})}
 function blocks(z,open){const id=++G.gid;for(let l=0;l<3;l++)if(l!==open)G.obs.push({k:'block',lane:l,z,g:id});coinTrail(open,z-9,5,false);planLane=open}
 function spawn(z){
  const L=LV(),sp=G.target;
- for(const dd of[0,6,14,22]){const fz=featAt(G.dist+z+dd);if(fz&&(fz.k==='platforms'||fz.k==='narrow'))return sp*.9}
+ for(const dd of[-Math.max(8,sp*1.15),-sp*.6,-3,0,6,14,22]){const fz=featAt(G.dist+z+dd);if(fz&&(fz.k==='platforms'||fz.k==='narrow'))return sp*.9}
  const type=weighted(L.w);let len=0;const id=++G.gid;
  const otherLane=()=>rpick([0,1,2].filter(l=>l!==planLane));
  if(type==='blocks'){blocks(z,otherLane())}
- else if(type==='log'){G.obs.push({k:'log',z,g:id});coinTrail(planLane,z-2.6,5,true)}
- else if(type==='beam'){G.obs.push({k:'beam',z,g:id});if(RNG()<.5)coinTrail(planLane,z-6,4,false)}
+ else if(type==='log'){G.obs.push({k:'log',z,g:id});{const cl=shiftLane();coinTrail(cl,z-2.6,5,true);planLane=cl}}
+ else if(type==='beam'){G.obs.push({k:'beam',z,g:id});if(RNG()<.5){const cl=shiftLane();coinTrail(cl,z-6,4,false);planLane=cl}}
  else if(type==='tunnel'){const d=rrnd(...L.tunnel);len=sp*d;G.obs.push({k:'tunnel',z,len,g:id,bad:0,coinLane:planLane});coinTrail(planLane,z+1,Math.max(3,Math.floor(len/1.6)),false)}
  else if(type==='gap'){const wd=G.dist+z;if(featAt(wd)&&featAt(wd).k==='bridge'&&featAt(wd+2)&&featAt(wd+2).k==='bridge'){G.obs.push({k:'gap',z,g:id});coinTrail(planLane,z-2.6,5,true)}else{G.obs.push({k:'log',z,g:id});coinTrail(planLane,z-2.6,5,true)}}
  else if(type==='gate'){G.obs.push({k:'gate',z,g:id})}
@@ -1263,14 +1264,14 @@ function spawn(z){
   if(A==='elephant'){const ls=planLane===0?[0,1]:planLane===2?[1,2]:(RNG()<.5?[0,1]:[1,2]),free=[0,1,2].find(q=>!ls.includes(q));G.obs.push({k:'elephant',lanes:ls,x:(LX[ls[0]]+LX[ls[1]])/2,z,g:id});coinTrail(free,z-9,5,false);planLane=free}
   else{const l=planLane,free=otherLane();G.obs.push({k:A,lane:l,x:LX[l],to:LX[l],z,g:id});coinTrail(free,z-9,5,false);planLane=free}
   const z2=z+len;if(B==='croc')G.obs.push({k:'croc',z:z2,g:++G.gid,dir:RNG()<.5?-1:1});else G.obs.push({k:B,z:z2,g:++G.gid,ph:RNG()*6})}
- else if(type==='swing'){const per=2.2+RNG()*.8;G.obs.push({k:'swing',z,g:id,ph:RNG()*6.28,per});coinTrail(planLane,z-6,4,false)}
+ else if(type==='swing'){const per=2.2+RNG()*.8;G.obs.push({k:'swing',z,g:id,ph:RNG()*6.28,per});{const cl=shiftLane();coinTrail(cl,z-6,4,false);planLane=cl}}
  else if(type==='roller'){G.obs.push({k:'roller',z,g:id,ph:RNG()*6.28,per:2+RNG()*.8});coinTrail(planLane,z-2.6,5,true)}
- else if(type==='spikes'){G.obs.push({k:'spikes',z,g:id,ph:RNG()*6.28});coinTrail(planLane,z-2.6,5,true)}
- else if(type==='lava'){G.obs.push({k:'lava',z,g:id,len:1.5+RNG()*.5});coinTrail(planLane,z-2.6,5,true)}
+ else if(type==='spikes'){G.obs.push({k:'spikes',z,g:id,ph:RNG()*6.28});{const cl=shiftLane();coinTrail(cl,z-2.6,5,true);planLane=cl}}
+ else if(type==='lava'){G.obs.push({k:'lava',z,g:id,len:1.5+RNG()*.5});{const cl=shiftLane();coinTrail(cl,z-2.6,5,true);planLane=cl}}
  else if(type==='boost'){const l=planLane;G.obs.push({k:'boost',lane:l,z,g:id});coinTrail(l,z+2,6,false)}
- else if(type==='monkey'){G.obs.push({k:'monkey',z,g:id,ph:RNG()*6});coinTrail(planLane,z-6,4,false)}
- else if(type==='birds'){G.obs.push({k:'birds',z,g:id});coinTrail(planLane,z-6,4,false)}
- else if(type==='croc'){G.obs.push({k:'croc',z,g:id,dir:RNG()<.5?-1:1});coinTrail(planLane,z-2.6,5,true)}
+ else if(type==='monkey'){G.obs.push({k:'monkey',z,g:id,ph:RNG()*6});{const cl=shiftLane();coinTrail(cl,z-6,4,false);planLane=cl}}
+ else if(type==='birds'){G.obs.push({k:'birds',z,g:id});{const cl=shiftLane();coinTrail(cl,z-6,4,false);planLane=cl}}
+ else if(type==='croc'){G.obs.push({k:'croc',z,g:id,dir:RNG()<.5?-1:1});{const cl=shiftLane();coinTrail(cl,z-2.6,5,true);planLane=cl}}
  return len+sp*L.gap;}
 
 /* ---------- session flow ---------- */
@@ -1460,6 +1461,7 @@ function update(dt,now){
   if(f.k==='narrow'&&!f.sp&&rz<FAR){f.sp=1;for(let d=f.a+2;d<f.b-1;d+=2.6)G.obs.push({k:'coin',fi:Math.floor(d)%3,lane:laneAt(f,d),z:d-G.dist,y:.55})}}
   const fn=featAt(G.dist+PZ);if(fn&&fn.k==='narrow'){const dd=G.dist+PZ,wl=laneAt(fn,dd),wl2=laneAt(fn,dd-2.5),pl=Math.round(PL.x/LANE)+1;if(pl!==wl&&pl!==wl2&&PL.air<.3){G.fallT=(G.fallT||0)+dt;if(G.fallT>.35&&!G.fail&&G.inv<=0){G.fallT=-1.2;hit('fall')}}else if(G.fallT>0)G.fallT=0;if(G.fallT<0)G.fallT=Math.min(0,G.fallT+dt)}}
  if(G.finT>0){G.finT-=dt;G.target=G.finTemple?2:3;if(G.finT<=0){G.finT=0;finish(true);return}}
+ fairPass();
  // obstacles (in camera mode they are judged a moment later to forgive tracking delay)
  const lzc=mode==='camera'&&Pose.base?Math.min(1.1,G.speed*CAMLAT):0;
  let promptK=null,promptZ=1e9;
@@ -1482,7 +1484,7 @@ function update(dt,now){
   else if(o.k==='beam'){if(Math.abs(near)<.4&&PL.crouch)o.ok=1;if(near<-.4){o.done=1;o.ok?clear(10):hit('knock')}}
   else if(o.k==='finish'||o.k==='temple'){if(near<(o.k==='temple'?1.2:0)){o.done=1;G.finT=o.k==='temple'?2.4:1.7;G.finTemple=o.k==='temple';confetti();celebrate();sfx.gate();toast(t(o.k==='temple'?'t_temple':'t_finish'),1800)}}
   else if(o.k==='snake'||o.k==='tiger'||o.k==='rhino'||o.k==='elephant'){
-   if(o.k==='rhino'&&o.z<FAR+2)o.z-=6*dt;
+   if(o.k==='rhino'&&o.z<FAR+2&&o.z>FAR*.74)o.z-=6*dt;
    if(o.k==='snake'&&o.to!==o.x&&near<20)o.x+=Math.sign(o.to-o.x)*Math.min(Math.abs(o.to-o.x),dt*1.6);
    const pl=Math.round(PL.x/LANE)+1,inL=o.k==='elephant'?o.lanes.includes(pl):Math.round(o.x/LANE)+1===pl;
    if(Math.abs(near)<.4&&inL&&!o.hitDone){o.hitDone=1;o.bad=1;hit('crash')}
@@ -2935,6 +2937,24 @@ function drawFigure(g,ex,t,w,h){const fpz=figPose(ex,t);if(!fpz)return false;con
   if(!ghost){g.fillStyle='#1d1d1d';if(side){const fx=Math.cos(fa+1.57),fy=Math.sin(fa+1.57);g.beginPath();g.arc(X(hd)+(fx*.06+Math.cos(fa)*.01)*sc,Y(hd)+(fy*.06+Math.sin(fa)*.01)*sc,.014*sc,0,7);g.fill()}
    else{for(const sx of[-1,1]){g.beginPath();g.arc(X(hd)+sx*.04*sc,Y(hd)+.01*sc,.014*sc,0,7);g.fill()}}}};
  g.globalAlpha=.16;one(fpz.other,true);g.globalAlpha=1;one(fpz.p,false);g.restore();return true}
+// ---- Fairness: never leave the player without a way through ----
+const FJ=new Set(['log','gap','leap','lava','spikes','croc','roller']),FQ=new Set(['beam','monkey','birds','tunnel']),FL=new Set(['block','snake','tiger','rhino','elephant']);
+function laneSet(o){if(o.k==='block')return[o.lane];if(o.k==='elephant')return o.lanes.slice();if(o.k==='snake'||o.k==='tiger'||o.k==='rhino'){const a=Math.round(o.x/LANE)+1,b=Math.round((o.to??o.x)/LANE)+1;return a===b?[a]:[a,b]}return[]}
+function fairPass(){if(!CAMP&&!G.obs.length)return;const sp=Math.max(6,G.target||G.speed||8),W=Math.max(4,sp*.7),lo=PZ+sp*1.4,hi=FAR*.72;
+ const groups=new Map();for(const o of G.obs){if(o.gone||o.boss||o.k==='coin'||o.k==='pw'||o.k==='key'||o.k==='boost'||o.k==='station'||o.k==='finish'||o.k==='temple'||o.k==='boss')continue;let gr=groups.get(o.g);if(!gr){gr={g:o.g,os:[],z0:1e9,z1:-1e9}; groups.set(o.g,gr)}gr.os.push(o);gr.z0=Math.min(gr.z0,o.z);gr.z1=Math.max(gr.z1,o.z+(o.len||0))}
+ const all=[...groups.values()].sort((a,b)=>a.g-b.g);
+ for(const gr of all){if(gr.os[0].fair||gr.z0>hi||gr.z0<lo)continue;const kinds=gr.os.map(o=>o.k),lanes=new Set(gr.os.flatMap(laneSet)),isL=lanes.size>0,isS=kinds.includes('swing'),isJ=kinds.some(k=>FJ.has(k)),isQ=kinds.some(k=>FQ.has(k));let bad=false;
+  if(!kinds.includes('leap')){const d=G.dist+gr.z0;for(const dd of[0,-3,-sp*.6,-sp*1.1,4]){const f=featAt(d+dd);if(f&&(f.k==='narrow'||f.k==='platforms')){bad=true;break}}}
+  for(const ot of all){if(ot.g>=gr.g||ot.z1<gr.z0-W||ot.z0>gr.z1+W)continue;const ok=ot.os.map(o=>o.k),ol=new Set(ot.os.flatMap(laneSet)),near=Math.min(Math.abs(ot.z0-gr.z0),Math.abs(ot.z1-gr.z0),Math.abs(gr.z1-ot.z0));
+   if(isL&&ol.size){const u=new Set([...lanes,...ol]);if(u.size>=3&&near<W)bad=true;
+    const fa=[0,1,2].filter(l=>!lanes.has(l)),fb=[0,1,2].filter(l=>!ol.has(l));if(!bad&&near<sp*.95&&!fa.some(a=>fb.some(b=>Math.abs(a-b)<=1)))bad=true}
+   if((isS&&(ol.size||ok.includes('swing')))||(isL&&ok.includes('swing')))bad=bad||near<W;
+   if((isJ&&ok.some(k=>FQ.has(k)))||(isQ&&ok.some(k=>FJ.has(k))))bad=bad||near<W*.6;
+   if(bad)break}
+  for(const o of gr.os){o.fair=1;if(bad)o.gone=1}
+  if(bad)G.obs=G.obs.filter(c=>!(c.k==='coin'&&c.z>gr.z0-3&&c.z<gr.z1+3))}
+ // coins that sit right next to a blocker in the same lane, or under a swing, can't be taken safely
+ for(const c of G.obs){if(c.k!=='coin'||c.fair||c.z>hi||c.z<lo)continue;c.fair=1;for(const o of G.obs){if(o.gone||o.k==='coin')continue;if(Math.abs(o.z-c.z)<2.4&&(laneSet(o).includes(c.lane)||o.k==='swing')){c.gone=1;break}}}}
 // ---- Local players ----
 function profStats(id){let a=0,st=0,b=0;for(const w of WORLDS){let p=null;try{p=JSON.parse(raw.get('mq_'+id+':mq_prog_'+w)||'null')}catch(e){}if(p)for(const tr of TIERS)if(Array.isArray(p[tr]))for(const v of p[tr]){if(v>0)a++;st+=+v||0}}
  const pre='mq_'+id+':mq_lbest_';for(const k of raw.keys())if(k.startsWith(pre))b=Math.max(b,+raw.get(k)||0);return{a,st,b}}
@@ -2965,7 +2985,7 @@ $('#plAdd').addEventListener('submit',e=>{e.preventDefault();const nm=cleanName(
  const id='p'+Date.now().toString(36);PROFS.list.push({id,name:nm});PROFS.cur=id;saveProfs();try{sessionStorage.setItem('mq_openAv','1')}catch(e){}location.reload()});
 try{if(sessionStorage.getItem('mq_openAv')){sessionStorage.removeItem('mq_openAv');openAvatar()}else if(firstRun||!curProf().name)openPlayers()}catch(e){}
 requestAnimationFrame(frame);
-window.__mq={drawFigure,FIGX:()=>Object.keys(FIGX),startExtra,extraData,get mapTab(){return mapTab},get REP(){return REP},repTick,openEx,offerTask,get TASK(){return TASK},openBonus,startAdv,advCfg,swingX,spikeH,draw:()=>draw(),P:(a,b,c)=>P(a,b,c),get ROADW(){return ROADW},get FAR(){return FAR},get dims(){return[W,H,DPR]},get DUEL(){return DUEL},duelNext,keys,startBonus,renderLb,setPlayerLive,addWallet,wallet,renderShop,givePw,get MUS(){return MUS},bossDamage,get G2(){return G},startDaily,runRoutine,planStations,loadHist,streakDays,openProgress,stManual,get RT(){return RT},setQ:l=>setQuality(l),get Q(){return Q},DBG,sprStats:()=>({n:SPR.size,px:sprPx,b:SPRB.size}),get PROFS(){return PROFS},raw,hit:(t)=>hit(t),get AV(){return AV},get world(){return world},get CAMP(){return CAMP},PROG:()=>PROG,startLevel:(a,b)=>startLevel(a,b),openMap:()=>openMap(),G,PL,Pose,LEVELS,setLevel:l=>{level=l},feed:(lm,now)=>{Pose.lm=lm;analyze(now)},setBase,calibrate};
+window.__mq={fairPass,laneSet,drawFigure,FIGX:()=>Object.keys(FIGX),startExtra,extraData,get mapTab(){return mapTab},get REP(){return REP},repTick,openEx,offerTask,get TASK(){return TASK},openBonus,startAdv,advCfg,swingX,spikeH,draw:()=>draw(),P:(a,b,c)=>P(a,b,c),get ROADW(){return ROADW},get FAR(){return FAR},get dims(){return[W,H,DPR]},get DUEL(){return DUEL},duelNext,keys,startBonus,renderLb,setPlayerLive,addWallet,wallet,renderShop,givePw,get MUS(){return MUS},bossDamage,get G2(){return G},startDaily,runRoutine,planStations,loadHist,streakDays,openProgress,stManual,get RT(){return RT},setQ:l=>setQuality(l),get Q(){return Q},DBG,sprStats:()=>({n:SPR.size,px:sprPx,b:SPRB.size}),get PROFS(){return PROFS},raw,hit:(t)=>hit(t),get AV(){return AV},get world(){return world},get CAMP(){return CAMP},PROG:()=>PROG,startLevel:(a,b)=>startLevel(a,b),openMap:()=>openMap(),G,PL,Pose,LEVELS,setLevel:l=>{level=l},feed:(lm,now)=>{Pose.lm=lm;analyze(now)},setBase,calibrate};
 }
 </script>
 </body>
