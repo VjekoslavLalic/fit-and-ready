@@ -634,9 +634,9 @@ beginner:'Beginner',intermediate:'Intermediate',advanced:'Advanced',
 d_beginner:'3 rounds with long breaks. Step side to side, jump logs, squat under beams.',
 d_intermediate:'4 rounds, faster. Adds squat-hold tunnels and arms-up spirit gates.',
 d_advanced:'6 rounds, short breaks. Fast combos and long squat holds.',
-setupTitle:'Set up your space',setup1:'Lean the phone upright at about waist height. Landscape works best.',setup2:'Step back 2–3 m until you are in the picture from head to feet.',setup3:'Stand still for a moment and the run starts by itself.',
+setupTitle:'Set up your space',setup1:'Stand the phone upright (portrait) at about knee to waist height, tilted slightly up. Portrait fits your whole body best.',setup2:'Step back 2–3 m until you are in the picture from head to feet.',setup3:'Stand still for a moment and the run starts by itself.',
 back:'Back',flip:'Swap left/right',useTouch:'Play with touch',
-st_cam:'Starting the camera…',st_model:'Loading motion tracking…',st_step:'Step back: I need to see you from head to feet',st_hold:'Hold still…',st_ready:'Got you! Get ready',
+st_cam:'Starting the camera…',st_model:'Loading motion tracking…',st_step:'Step back: I need to see you from head to feet',st_feet:'I can\'t see your feet: step back, or tilt the phone down a little',st_head:'I can\'t see your head: step back, or tilt the phone up a little',st_hold:'Hold still…',st_ready:'Got you! Get ready',
 st_insecure:'The camera only works when the game is opened from an https:// link.',st_nocam:'Camera not available',st_model_fail:'Motion tracking could not load. Check your internet connection.',
 score:'Score',coins:'Coins',round:'Round',of:'of',rest:'Rest',
 tips:['Shake out your legs and breathe slowly.','Roll your shoulders back a few times.','Have a sip of water if you need it.','Nice work. The next round is a bit faster.'],
@@ -657,9 +657,9 @@ beginner:'Početnik',intermediate:'Srednji',advanced:'Napredni',
 d_beginner:'3 runde s dugim pauzama. Koraci lijevo-desno, skokovi preko debala, čučnjevi ispod greda.',
 d_intermediate:'4 runde, brže. Dodaje tunele s držanjem čučnja i duhovna vrata s rukama gore.',
 d_advanced:'6 rundi, kratke pauze. Brze kombinacije i dugo držanje čučnja.',
-setupTitle:'Pripremi prostor',setup1:'Nasloni mobitel uspravno, otprilike u visini struka. Najbolje položeno.',setup2:'Odmakni se 2–3 m dok nisi u slici od glave do pete.',setup3:'Stani mirno na trenutak i trka kreće sama.',
+setupTitle:'Pripremi prostor',setup1:'Postavi mobitel uspravno, otprilike u visini koljena do struka, malo nagnut prema gore. Uspravno najlakše uhvati cijelo tijelo.',setup2:'Odmakni se 2–3 m dok nisi u slici od glave do pete.',setup3:'Stani mirno na trenutak i trka kreće sama.',
 back:'Natrag',flip:'Zamijeni lijevo/desno',useTouch:'Igraj dodirom',
-st_cam:'Palim kameru…',st_model:'Učitavam praćenje pokreta…',st_step:'Odmakni se: moram te vidjeti od glave do pete',st_hold:'Stani mirno…',st_ready:'Vidim te! Spremi se',
+st_cam:'Palim kameru…',st_model:'Učitavam praćenje pokreta…',st_step:'Odmakni se: moram te vidjeti od glave do pete',st_feet:'Ne vidim ti stopala: odmakni se ili malo nagni mobitel prema dolje',st_head:'Ne vidim ti glavu: odmakni se ili malo nagni mobitel prema gore',st_hold:'Stani mirno…',st_ready:'Vidim te! Spremi se',
 st_insecure:'Kamera radi samo kad je igra otvorena preko https:// linka.',st_nocam:'Kamera nije dostupna',st_model_fail:'Praćenje pokreta se nije učitalo. Provjeri internet.',
 score:'Bodovi',coins:'Novčići',round:'Runda',of:'od',rest:'Odmor',
 tips:['Protresi noge i diši polako.','Zavrti ramenima nekoliko puta unatrag.','Popij gutljaj vode ako trebaš.','Odlično. Sljedeća runda je malo brža.'],
@@ -1075,7 +1075,8 @@ const Pose={reps:{knee:0,jack:0,squat:0},kn:[0,0],jOpen:0,motionRate:0,mp:null,l
 async function startCamera(){
  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)throw new Error('insecure');
  if(Pose.stream)return;
- Pose.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}}});
+ Pose.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',aspectRatio:{ideal:4/3},width:{ideal:640},height:{ideal:480},frameRate:{ideal:30,max:30}}});
+ try{const tr=Pose.stream.getVideoTracks()[0],cap=tr.getCapabilities?tr.getCapabilities():{};if(cap.zoom&&cap.zoom.min<(tr.getSettings().zoom||1))await tr.applyConstraints({advanced:[{zoom:cap.zoom.min}]})}catch(e){}
  video.srcObject=Pose.stream;await video.play().catch(()=>{});}
 function stopCamera(){if(Pose.stream){Pose.stream.getTracks().forEach(tr=>tr.stop());Pose.stream=null;video.srcObject=null}}
 async function loadModel(){
@@ -1089,30 +1090,34 @@ function poseTick(now){
  Pose.lastVT=video.currentTime;
  let res;try{res=Pose.landmarker.detectForVideo(video,now)}catch(e){return false}
  Pose.lm=res&&res.landmarks&&res.landmarks[0]||null;analyze(now);return true;}
+const CAMLAT=.12; // seconds of camera + tracking delay forgiven when judging obstacles
 const vis=(l,i)=>l&&l[i]&&(l[i].visibility??1);
 function analyze(now){
  const l=Pose.lm,st=Pose.st;
  if(!l||vis(l,11)<.5||vis(l,12)<.5||vis(l,23)<.5||vis(l,24)<.5){st.visible=false;st.full=false;return}
- st.visible=true;st.full=vis(l,0)>.5&&vis(l,27)>.35&&vis(l,28)>.35&&l[27].y<1.02&&l[28].y<1.02&&l[0].y>0;
+ st.visible=true;st.head=vis(l,0)>.5&&l[0].y>0;st.feet=vis(l,27)>.35&&vis(l,28)>.35&&l[27].y<1.02&&l[28].y<1.02;st.full=st.head&&st.feet;
  const cur={sy:(l[11].y+l[12].y)/2,hy:(l[23].y+l[24].y)/2,cx:(l[11].x+l[12].x+l[23].x+l[24].x)/4};
  cur.torso=Math.max(.04,cur.hy-cur.sy);
- const a=.6;Pose.sm=Pose.sm?{sy:Pose.sm.sy+(cur.sy-Pose.sm.sy)*a,hy:Pose.sm.hy+(cur.hy-Pose.sm.hy)*a,cx:Pose.sm.cx+(cur.cx-Pose.sm.cx)*a,torso:Pose.sm.torso+(cur.torso-Pose.sm.torso)*.3}:cur;
+ const a=.78;Pose.sm=Pose.sm?{sy:Pose.sm.sy+(cur.sy-Pose.sm.sy)*a,hy:Pose.sm.hy+(cur.hy-Pose.sm.hy)*a,cx:Pose.sm.cx+(cur.cx-Pose.sm.cx)*a,torso:Pose.sm.torso+(cur.torso-Pose.sm.torso)*.3}:cur;
  const s=Pose.sm;
  if(Pose.mp){const dtp=Math.max(.001,(now-Pose.mp.t)/1000),inst=(Math.abs(s.hy-Pose.mp.hy)+Math.abs(s.cx-Pose.mp.cx))/s.torso/dtp;if(dtp<.5)Pose.motionRate+=(Math.min(3,inst)-Pose.motionRate)*Math.min(1,dtp*1.5)}Pose.mp={t:now,hy:s.hy,cx:s.cx};
  Pose.hist.push({t:now,...s});while(Pose.hist.length&&now-Pose.hist[0].t>1300)Pose.hist.shift();
  const B=Pose.base;if(!B)return;
+ let vUp=0,vDn=0,vLat=0;{const h=Pose.hist;let o=null;for(let i=h.length-2;i>=0;i--){if(now-h[i].t>=70){o=h[i];break}}if(o){const dt2=Math.max(.03,(now-o.t)/1000);vUp=(o.hy-s.hy)/B.torso/dt2;vDn=(s.sy-o.sy)/B.torso/dt2;vLat=(o.cx-s.cx)/B.torso/dt2*(flip?-1:1)}}
+ Pose.vel={up:vUp,dn:vDn,lat:vLat};
  // lane (positive = player's right). Raw front camera frames are not mirrored.
  const lat=(B.cx-s.cx)/B.torso*(flip?-1:1);
  let L=st.lane;
- if(L===1){if(lat>.6)L=2;else if(lat<-.6)L=0}
+ const lp=lat+Math.max(-.25,Math.min(.25,vLat*.08));
+ if(L===1){if(lp>.5)L=2;else if(lp<-.5)L=0}
  else if(L===2){if(lat<.35)L=lat<-.6?0:1}
  else{if(lat>-.35)L=lat>.6?2:1}
  if(L!==st.lane){st.lane=L;if(G.state==='run')G.counts.step++}
  const rise=(B.hy-s.hy)/B.torso,drop=(s.sy-B.sy)/B.torso;
- if(Pose.jumpArmed&&rise>.17){Pose.jumpArmed=false;onJump()}
+ if(Pose.jumpArmed&&(rise>.17||rise>.07&&vUp>1.1)){Pose.jumpArmed=false;onJump()}
  if(rise<.06)Pose.jumpArmed=true;
  const wasC=st.crouch;
- if(!st.crouch&&drop>.27&&rise<.05)st.crouch=true;else if(st.crouch&&drop<.15)st.crouch=false;
+ if(!st.crouch&&rise<.05&&(drop>.27||drop>.15&&vDn>.9))st.crouch=true;else if(st.crouch&&drop<.15)st.crouch=false;
  if(st.crouch&&!wasC&&G.state==='run')G.counts.squat++;
  if(st.crouch&&!wasC)Pose.reps.squat++;
  for(const[kn,hp,i]of[[25,23,0],[26,24,1]])if(vis(l,kn)>.4){const rel=(l[kn].y-l[hp].y)/s.torso;if(!Pose.kn[i]&&rel<.5&&!st.crouch){Pose.kn[i]=1;Pose.reps.knee++}else if(Pose.kn[i]&&rel>.68)Pose.kn[i]=0}
@@ -1131,17 +1136,17 @@ function calibrate(now){
 function setBase(){const h=Pose.hist,m=k=>h.reduce((q,o)=>q+o[k],0)/h.length;Pose.base={sy:m('sy'),hy:m('hy'),cx:m('cx'),torso:m('torso')};Pose.st.lane=1;Pose.st.crouch=false;Pose.jumpArmed=true}
 const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
 function drawCam(c,full){
+ if(video.readyState>=2&&video.videoWidth){const por=video.videoHeight>video.videoWidth,want=full?(por?[360,480]:[480,360]):(por?[120,160]:[200,150]);if(c.width!==want[0]||c.height!==want[1]){c.width=want[0];c.height=want[1];if(full){c.style.width=por?'auto':'';c.style.maxHeight=por?'44vh':'';c.style.margin=por?'0 auto':'';c.style.display='block'}}}
  const g=c.getContext('2d'),w=c.width,h=c.height;
  g.fillStyle='#04140f';g.fillRect(0,0,w,h);
  if(video.readyState>=2){g.save();g.translate(w,0);g.scale(-1,1);
-  const vr=video.videoWidth/video.videoHeight,cr=w/h;let sw=video.videoWidth,sh=video.videoHeight,sx=0,sy=0;
-  if(vr>cr){sw=sh*cr;sx=(video.videoWidth-sw)/2}else{sh=sw/cr;sy=(video.videoHeight-sh)/2}
-  g.globalAlpha=full?.9:.75;g.drawImage(video,sx,sy,sw,sh,0,0,w,h);g.restore();g.globalAlpha=1;
-  const l=Pose.lm;if(l){const X=p=>(1-((p.x*video.videoWidth-sx)/sw))*w,Y=p=>((p.y*video.videoHeight-sy)/sh)*h;
+  const vw=video.videoWidth,vh=video.videoHeight,sc=Math.min(w/vw,h/vh),dw=vw*sc,dh=vh*sc,ox=(w-dw)/2,oy=(h-dh)/2;
+  g.globalAlpha=full?.9:.75;g.drawImage(video,0,0,vw,vh,ox,oy,dw,dh);g.restore();g.globalAlpha=1;
+  const l=Pose.lm;if(l){const X=p=>w-(ox+p.x*dw),Y=p=>oy+p.y*dh;
    g.lineWidth=full?5:3;g.lineCap='round';g.strokeStyle=Pose.st.full?'#f5b82e':'#ff9b82';
    for(const[a,b]of BONES){if(vis(l,a)>.3&&vis(l,b)>.3){g.beginPath();g.moveTo(X(l[a]),Y(l[a]));g.lineTo(X(l[b]),Y(l[b]));g.stroke()}}
    if(vis(l,0)>.4){g.fillStyle=g.strokeStyle;g.beginPath();g.arc(X(l[0]),Y(l[0]),full?9:5,0,7);g.fill()}}
-  if(full&&Pose.base){g.strokeStyle='rgba(255,248,230,.35)';g.setLineDash([6,6]);g.lineWidth=2;const bx=(1-((Pose.base.cx*video.videoWidth-sx)/sw))*w;g.beginPath();g.moveTo(bx,0);g.lineTo(bx,h);g.stroke();g.setLineDash([])}}}
+  if(full&&Pose.base){g.strokeStyle='rgba(255,248,230,.35)';g.setLineDash([6,6]);g.lineWidth=2;const bx=w-(ox+Pose.base.cx*dw);g.beginPath();g.moveTo(bx,0);g.lineTo(bx,h);g.stroke();g.setLineDash([])}}}
 
 /* ---------- controls ---------- */
 function onJump(){if(G.state==='run'&&PL.airT<=0&&!G.fail){PL.airT=JUMP_DUR;G.counts.jump++;sfx.jump()}}
@@ -1397,16 +1402,18 @@ function update(dt,now){
   if(f.k==='narrow'&&!f.sp&&rz<FAR){f.sp=1;for(let d=f.a+2;d<f.b-1;d+=2.6)G.obs.push({k:'coin',fi:Math.floor(d)%3,lane:laneAt(f,d),z:d-G.dist,y:.55})}}
   const fn=featAt(G.dist+PZ);if(fn&&fn.k==='narrow'){const dd=G.dist+PZ,wl=laneAt(fn,dd),wl2=laneAt(fn,dd-2.5),pl=Math.round(PL.x/LANE)+1;if(pl!==wl&&pl!==wl2&&PL.air<.3){G.fallT=(G.fallT||0)+dt;if(G.fallT>.35&&!G.fail&&G.inv<=0){G.fallT=-1.2;hit('fall')}}else if(G.fallT>0)G.fallT=0;if(G.fallT<0)G.fallT=Math.min(0,G.fallT+dt)}}
  if(G.finT>0){G.finT-=dt;G.target=G.finTemple?2:3;if(G.finT<=0){G.finT=0;finish(true);return}}
- // obstacles
+ // obstacles (in camera mode they are judged a moment later to forgive tracking delay)
+ const lzc=mode==='camera'&&Pose.base?Math.min(1.1,G.speed*CAMLAT):0;
  let promptK=null,promptZ=1e9;
  for(const o of G.obs){o.z-=dz;
   if(o.k==='station'){const nr=o.z-PZ;if(!o.started&&nr<3.4&&G.state==='run'){o.started=1;startStation(o)}if(o.open)o.lift=Math.min(1,(o.lift||0)+dt*1.4);if(o.lift>=1)o.gone=1;continue}
   if(o.done)continue;
-  const near=o.z-PZ;
+  let near=o.z-PZ;
   if(o.k==='pw'){if(Math.abs(near)<.7&&Math.round(PL.x/LANE)+1===o.lane&&Math.abs(PL.air+.3-o.y)<1.3){o.done=1;o.gone=1;givePw(o.pw)}continue}
   if(o.k==='boss'){if(G.boss)o.z=G.boss.z;continue}
   if(o.boss)o.z-=dt*4.5;
-  if(o.k==='coin'){if((Math.abs(near)<.6&&Math.round(PL.x/LANE)+1===o.lane&&Math.abs(PL.air+.3-o.y)<1.1)||(G.pw.magnet>0&&near<5&&near>-.5)){o.done=1;o.gone=1;G.coins+=(G.pw.x2>0?2:1)*(CAMP&&CAMP.bonus?2:1);G.score+=5;sfx.coin();const[sx,sy]=P(LX[o.lane],o.y,PZ);burst(sx,sy,'#ffd76a',8)}continue}
+  if(o.k==='coin'){if((Math.abs(near-lzc)<.6&&Math.round(PL.x/LANE)+1===o.lane&&Math.abs(PL.air+.3-o.y)<1.1)||(G.pw.magnet>0&&near<5&&near>-.5)){o.done=1;o.gone=1;G.coins+=(G.pw.x2>0?2:1)*(CAMP&&CAMP.bonus?2:1);G.score+=5;sfx.coin();const[sx,sy]=P(LX[o.lane],o.y,PZ);burst(sx,sy,'#ffd76a',8)}continue}
+  near+=lzc;
   if(o.k==='gap'||o.k==='leap'){if(Math.abs(near)<.6&&PL.air>.3)o.ok=1;if(near<-.15&&!o.ok&&!o.done&&PL.air<.12&&!G.fail&&G.inv<=0){o.done=1;hit('fall')}else if(near<-.6&&!o.done){o.done=1;if(o.ok)clear(10)}}
   else if(o.k==='log'){if(Math.abs(near)<.6&&PL.air>.3)o.ok=1;if(near<-.55){o.done=1;o.ok?clear(10):hit('trip')}}
   else if(o.k==='beam'){if(Math.abs(near)<.4&&PL.crouch)o.ok=1;if(near<-.4){o.done=1;o.ok?clear(10):hit('knock')}}
@@ -2366,7 +2373,7 @@ function frameBody(now){
  if(mode==='camera'&&Pose.landmarker&&Pose.stream)poseTick(now);
  if(G.state==='setup'){drawCam($('#setupCam'),true);
   if(Pose.landmarker){const q=calibrate(now);calibT=q===1?calibT+dt:Math.max(0,calibT-dt*.5);
-   const k=$('#status').dataset.k;if(!$('#status').classList.contains('bad')){const nk=!Pose.st.full?'st_step':calibT>0?'st_hold':'st_step';if(nk!==k)setStatus(nk)}
+   const k=$('#status').dataset.k;if(!$('#status').classList.contains('bad')){const nk=!Pose.st.visible?'st_step':!Pose.st.feet?'st_feet':!Pose.st.head?'st_head':calibT>0?'st_hold':'st_step';if(nk!==k)setStatus(nk)}
    $('#ringArc').setAttribute('stroke-dasharray',`${Math.min(1,calibT/1.2)*100.5} 101`);
    if(calibT>=1.2){setBase();setStatus('st_ready');calibT=0;setupMini();G.state='calibrated';setTimeout(()=>{if(G.state==='calibrated')beginCountdown()},600)}}}
  if(G.state==='count'){countT-=dt;const n=Math.ceil(countT);if(n>0&&$('#countNum').textContent!==String(n)){$('#countNum').textContent=n;sfx.beep()}
