@@ -1601,8 +1601,7 @@ function drawPit(g,f,za,zb){const D=PITD,deco=f.deco||'spikes',W2=60;const ya=P(
  if(zb<FAR){const[ax]=P(-W2,0,zb);quad(g,-W2,W2,D,0,zb,shadeC(TH.ground[1].startsWith('#')?TH.ground[1]:'#3a3a3a',-.35))}
  g.restore()}
 
-function drawFar(g,s){sideClip(g,s.x,s.z);try{drawFar1(g,s)}finally{g.restore();g.globalAlpha=1}}
-function drawFar1(g,s){const id=TH.id;const[x,y,k]=P(s.x,0,s.z);if(x<-k*12||x>W+k*12)return;const a=fade(s.z);if(a<=0)return;
+function drawFar(g,s){const id=TH.id;const[x,y,k]=P(s.x,0,s.z);if(x<-k*12||x>W+k*12)return;const a=fade(s.z);if(a<=0)return;
  if(s.k==='grove'){const n=3;for(let i=0;i<n;i++){const o={k:'tree',x:s.x+(i-1)*2.2,z:s.z+((i*7)%3)*1.2,h:s.h*(.85+.15*((i+s.hue)%3)),hue:(s.hue+i)%3};drawScene(g,o)}return}
  g.globalAlpha=a;
  if(s.k==='mound'){const gc=(TH.ground[1]||'').startsWith('#')?TH.ground[1]:null;if(!gc){g.globalAlpha=1;return}const rw=Math.min(4+s.seed,Math.abs(s.x)-ROADW-1.2),rx=Math.max(1,rw)*k,ry=(1.3+s.seed*.25)*Math.min(1,rw/4)*k;g.fillStyle=shadeC(gc,.08);g.beginPath();g.ellipse(x,y,rx,ry,0,Math.PI,0);g.fill();g.fillStyle=shadeC(gc,-.08);g.beginPath();g.ellipse(x+rx*.25,y,rx*.6,ry*.7,0,Math.PI,0);g.fill();
@@ -1682,10 +1681,11 @@ function glowLine(g,x0,y0,x1,y1,col,w){g.strokeStyle=col;g.globalAlpha*=.35;g.li
 function sideClip(g,sx,z){const sd=sx>0?1:-1,e=sd*(ROADW+.18),ex=P(e,0,Math.max(.35,z))[0],n=P(e,0,.3),f=P(e,0,FAR),far=sd*W*6;g.save();
  g.beginPath();if(sd>0)g.rect(ex,-H,W*6,H*4);else g.rect(-W*6,-H,ex+W*6,H*4);g.clip();
  g.beginPath();g.moveTo(n[0],n[1]);g.lineTo(f[0],f[1]);g.lineTo(f[0],-H*2);g.lineTo(far,-H*2);g.lineTo(far,H*3);g.lineTo(n[0]+(n[0]-f[0])*4,H*3);g.closePath();g.clip()}
-function drawScene(g,s){sideClip(g,s.x,s.z);try{drawScene1(g,s)}finally{g.restore()}}
-function drawScene1(g,s){const[x,y,k]=P(s.x,0,s.z);if(x<-k*6||x>W+k*6)return;const a=fade(s.z);if(a<=0)return;
- if(!DBG.noSpr&&!(ANIM[TH.id]||[]).includes(s.k)&&drawSceneSprite(g,s,x,y,k,a))return;
- g.globalAlpha=a;g.__shade=Q.shade;try{drawSceneAt(g,s,x,y,k)}finally{g.__shade=false;g.globalAlpha=1}}
+function roadCut(sx,z){return P((sx>0?1:-1)*(ROADW+.15),0,Math.max(.3,z-.7))[0]}
+function drawScene(g,s){const[x,y,k]=P(s.x,0,s.z);if(x<-k*6||x>W+k*6)return;const a=fade(s.z);if(a<=0)return;const cut=roadCut(s.x,s.z);
+ if(!DBG.noSpr&&!(ANIM[TH.id]||[]).includes(s.k)&&drawSceneSprite(g,s,x,y,k,a,cut))return;
+ g.save();g.beginPath();if(s.x>0)g.rect(cut,-H,W*4,H*3);else g.rect(-W*3,-H,cut+W*3,H*3);g.clip();
+ g.globalAlpha=a;g.__shade=Q.shade;try{drawSceneAt(g,s,x,y,k)}finally{g.__shade=false;g.globalAlpha=1;g.restore()}}
 function drawSceneAt(g,s,x,y,k){const id=TH.id;
  if(id==='jungle'){
   if(s.k==='tree'){const h=s.h*k,c=TREEC[s.hue];g.fillStyle='#5b4128';g.fillRect(x-.18*k,y-h*.7,.36*k,h*.7);
@@ -1810,7 +1810,7 @@ function makeSprite(pr,b,kp){const w=Math.max(1,Math.ceil((b.x1-b.x0)*kp)),h=Mat
  if(pr.k!=='lily'){g.globalCompositeOperation='destination-over';const rx=Math.min((b.x1-b.x0)*.4,2)*kp;g.save();g.translate(bx,by);g.scale(1,.24);const sg=g.createRadialGradient(0,0,0,0,0,rx);sg.addColorStop(0,'rgba(0,0,0,.4)');sg.addColorStop(.6,'rgba(0,0,0,.16)');sg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=sg;g.beginPath();g.arc(0,0,rx,0,7);g.fill();g.restore()}
  g.globalCompositeOperation='source-over';return c}
 function sprGet(key,lvl){const v=SPR.get(key+'@'+lvl);if(v){SPR.delete(key+'@'+lvl);SPR.set(key+'@'+lvl,v)}return v}
-function drawSceneSprite(g,s,x,y,k,a){const pr=sceneProxy(s),key=TH.id+'|'+pr.k+'|'+pr.hue+'|'+pr.h+'|'+pr.x+(TH.id==='city'?'|'+pr.z:''),b=sprBounds(key,pr);if(!b)return true;
+function drawSceneSprite(g,s,x,y,k,a,cut){const pr=sceneProxy(s),key=TH.id+'|'+pr.k+'|'+pr.hue+'|'+pr.h+'|'+pr.x+(TH.id==='city'?'|'+pr.z:''),b=sprBounds(key,pr);if(!b)return true;
  k*=pr.f;let lvl=Math.max(4,Math.min(qLevel===2?7:6,Math.ceil(Math.log2(Math.max(1,k*DPR*Q.lod)))));while(lvl>4&&(b.y1-b.y0)*2**lvl>900)lvl--;
  let spr=sprGet(key,lvl);
  if(!spr){const kp=2**lvl,px=(b.x1-b.x0)*(b.y1-b.y0)*kp*kp;
@@ -1818,7 +1818,9 @@ function drawSceneSprite(g,s,x,y,k,a){const pr=sceneProxy(s),key=TH.id+'|'+pr.k+
    for(const[kk,v]of SPR){if(sprPx<=Q.mem)break;sprPx-=v.width*v.height;SPR.delete(kk)}}
   else for(const dl of[-1,1,-2,2,-3]){spr=sprGet(key,lvl+dl);if(spr)break}}
  if(!spr)return false;
- g.globalAlpha=a;g.drawImage(spr,x+b.x0*k,y+b.y0*k,(b.x1-b.x0)*k,(b.y1-b.y0)*k);g.globalAlpha=1;return true}
+ let dx=x+b.x0*k,dw=(b.x1-b.x0)*k,sx0=0,sw=spr.width;const dy=y+b.y0*k,dh=(b.y1-b.y0)*k;
+ if(cut!=null){if(s.x>0&&dx<cut){const c=Math.min(dw,cut-dx);sx0=c/dw*spr.width;sw=spr.width-sx0;dx+=c;dw-=c}else if(s.x<0&&dx+dw>cut){const c=Math.min(dw,dx+dw-cut);sw=spr.width*(1-c/dw);dw-=c}}
+ if(dw<=.5||sw<=.5)return true;g.globalAlpha=a;g.drawImage(spr,sx0,0,sw,spr.height,dx,dy,dw,dh);g.globalAlpha=1;return true}
 /* ---------- sky, cloud and light helpers ---------- */
 const CLOUDS2=Array.from({length:5},(_,i)=>({x:Math.random(),y:.08+Math.random()*.42,s:.6+Math.random()*.8,v:.4+Math.random()}));
 let CLOUDSPR=null;
